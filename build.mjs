@@ -1,7 +1,7 @@
 // Builds the whole site into docs/. Run: npm run build
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderCouple, ics, PACKAGES, STYLES, dateParts } from './src/couple.mjs';
+import { renderCouple, renderGuestList, ics, PACKAGES, STYLES, dateParts } from './src/couple.mjs';
 import { renderHome } from './src/home.mjs';
 
 const SITE_URL = 'https://kitkityanihh.github.io/vow-and-verse';
@@ -27,6 +27,7 @@ const write = (p, s) => { const f = path.join(out, p); fs.mkdirSync(path.dirname
 
 couples.forEach((c, i) => {
   write(`${c.slug}/index.html`, renderCouple(c, photos, SITE_URL, couples[(i + 1) % couples.length]));
+  if (c.pkg !== 'essential') write(`${c.slug}/guests/index.html`, renderGuestList(c));
   if (c.pkg === 'luxury') write(`${c.slug}/save-the-date.ics`, ics(c));
 });
 

@@ -35,53 +35,146 @@ if (tpl && !shot && !location.hash && !location.search.includes('guest=')) {
   open.addEventListener('keydown', (e) => e.key === 'Escape' && go());
 }
 
-// Gallery lightbox
+// Gallery lightbox, with arrows, arrow keys and swipe
 const lb = $('.lb');
-$$('.g').forEach((b) => b.addEventListener('click', () => {
+const pics = $$('.g');
+let at = 0;
+const turn = (i) => {
+  at = (i + pics.length) % pics.length;
   const im = $('img', lb);
-  im.src = b.dataset.full;
-  im.alt = $('img', b).alt;
-  lb.showModal();
+  im.src = pics[at].dataset.full;
+  im.alt = $('img', pics[at]).alt;
+  $('[data-n]', lb).textContent = `${at + 1} of ${pics.length}`;
+};
+pics.forEach((b, i) => b.addEventListener('click', () => { turn(i); lb.showModal(); }));
+lb.addEventListener('click', (e) => {
+  if (e.target === lb || e.target.closest('[data-x]')) return lb.close();
+  const s = e.target.closest('[data-step]');
+  if (s) turn(at + +s.dataset.step);
+});
+lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') turn(at + 1); if (e.key === 'ArrowLeft') turn(at - 1); });
+let x0 = null;
+lb.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) turn(at + (dx < 0 ? 1 : -1)); });
+lb.addEventListener('close', () => pics[at].focus({ preventScroll: true }));
+
+// Share button
+$$('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+  const url = location.origin + location.pathname;
+  const said = $('[data-shared]');
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: document.title, url }); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); said.textContent = 'Link copied.'; } catch { said.textContent = url; }
 }));
-lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('[data-x]')) lb.close(); });
 
-// Invitation codes (Luxury). On a real site the list lives on the server, never in the page.
-const code = $('.code');
-const name = $('#rname');
-const count = $('#rcount');
-if (code) {
-  const guests = JSON.parse(code.dataset.guests);
-  const help = $('#code-help');
-  const input = $('#code');
-  const find = () => {
-    const g = guests.find((x) => x.code === input.value.trim().toUpperCase());
-    input.toggleAttribute('aria-invalid', !g);
-    if (!g) { help.textContent = `We could not find that code. Try ${guests.map((x) => x.code).join(' or ')}.`; return; }
-    help.textContent = `Welcome, ${g.name}. We have saved ${g.seats} ${g.seats === 1 ? 'seat' : 'seats'} for you.`;
-    count.innerHTML = Array.from({ length: g.seats }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
-    count.value = g.seats;
-    if (!name.value) name.value = g.name;
-  };
-  code.addEventListener('submit', (e) => { e.preventDefault(); find(); });
-  const q = new URLSearchParams(location.search).get('guest');
-  if (q) { input.value = q; find(); }
-}
+// The map loads only when someone asks for it
+$$('.map').forEach((m) => m.addEventListener('toggle', () => { const f = $('iframe', m); if (m.open && !f.src) f.src = f.dataset.src; }));
 
-// Reply form. Samples validate like the real thing but send nothing.
+// Phone menu
+const menu = $('.menu');
+$$('a', menu).forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+
+// RSVP
 const reply = $('.reply');
 if (reply) {
+  const code = $('.code');
+  const name = $('#rname');
+  const count = $('#rcount');
   const out = $('[data-out]', reply);
-  reply.addEventListener('change', () => {
-    const no = reply.going.value === 'no';
-    $$('.going', reply).forEach((f) => (f.hidden = no));
-  });
+  const done = $('.done');
+  const meals = $('.meals');
+  let guest = null;
+  let editing = null;
+
+  const seats = (n, keep) => {
+    count.replaceChildren(...Array.from({ length: n }, (_, i) => new Option(i + 1, i + 1)));
+    count.value = Math.min(keep || 1, n);
+  };
+  const drawMeals = (picked = []) => {
+    if (!meals) return;
+    const n = +count.value;
+    const had = picked.length ? picked : $$('select', meals).map((s) => s.value);
+    $('div', meals).replaceChildren(...Array.from({ length: n }, (_, i) => {
+      const s = document.createElement('select');
+      s.setAttribute('aria-label', n > 1 ? `Meal for seat ${i + 1}` : 'Meal');
+      s.append(...VV.cfg.meals.map((m) => new Option(n > 1 ? `Seat ${i + 1}: ${m}` : m, m)));
+      if (had[i]) s.value = had[i];
+      return s;
+    }));
+  };
+  const sync = () => $$('.going', reply).forEach((f) => (f.hidden = reply.going.value === 'no'));
+
+  const fill = (r) => {
+    editing = r.id;
+    name.value = r.name;
+    reply.going.value = r.going ? 'yes' : 'no';
+    count.value = Math.max(1, r.count);
+    drawMeals(r.meals);
+    $('#note').value = r.note || '';
+    sync();
+  };
+  const thank = (r, focus) => {
+    const first = r.name.split(' ')[0] === 'the' ? r.name : r.name.split(' ')[0];
+    $('h3', done).textContent = r.going ? `See you there, ${first}.` : `We will miss you, ${first}.`;
+    $('p', done).textContent = r.going
+      ? `${r.count} ${r.count === 1 ? 'seat is' : 'seats are'} saved${r.meals?.length ? `. Meals: ${[...new Set(r.meals)].map((m) => `${m} (${r.meals.filter((x) => x === m).length})`).join(', ')}` : ''}.`
+      : 'Thank you for letting us know.';
+    reply.hidden = true; done.hidden = false;
+    if (focus) done.focus();
+  };
+
+  const enter = (value, quiet) => {
+    const help = $('#code-help');
+    const input = $('#code');
+    const all = VV.guests();
+    const g = all.find((x) => x.code === value.trim().toUpperCase());
+    input.toggleAttribute('aria-invalid', !g);
+    if (!g) { if (!quiet) help.textContent = `We could not find that code. Try ${VV.cfg.guests.map((x) => x.code).join(' or ')}.`; return false; }
+    guest = g; input.value = g.code; out.textContent = '';
+    help.textContent = `Welcome, ${g.name}. We have saved ${g.seats} ${g.seats === 1 ? 'seat' : 'seats'} for you.`;
+    reply.hidden = false; done.hidden = true;
+    seats(g.seats, g.seats);
+    const before = VV.replies().find((x) => x.code === g.code);
+    if (before) { fill(before); thank(before); } else { editing = null; name.value = g.name; $('#note').value = ''; drawMeals(); }
+    return true;
+  };
+
+  if (VV.closed()) {
+    reply.hidden = true; if (code) code.hidden = true;
+    $('.rsvp__a > p').textContent = `Replies closed on ${VV.cfg.rsvpBy}. Please message us directly.`;
+  } else {
+    if (!code) seats(VV.cfg.max);
+    drawMeals();
+    const last = VV.replies().find((x) => x.id === VV.mine());
+    if (code) {
+      code.addEventListener('submit', (e) => { e.preventDefault(); enter($('#code').value); });
+      const q = new URLSearchParams(location.search).get('guest');
+      if (q) enter(q); else if (last?.code) enter(last.code, true);
+    } else if (last) { fill(last); thank(last); }
+  }
+
+  count.addEventListener('change', () => drawMeals());
+  reply.addEventListener('change', sync);
+  $('[data-edit]', done).addEventListener('click', () => { done.hidden = true; reply.hidden = false; name.focus(); });
+
   reply.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (code && !guest && !enter($('#code').value, true)) {
+      out.textContent = 'Enter your invitation code first.'; $('#code').setAttribute('aria-invalid', ''); $('#code').focus(); return;
+    }
     const ok = name.value.trim().length > 1;
     name.toggleAttribute('aria-invalid', !ok);
     $('#rname-e').textContent = ok ? '' : 'Write the name on your invitation.';
     if (!ok) { out.textContent = ''; name.focus(); return; }
-    out.textContent = 'This is a sample, so nothing was sent. On your own website, this reply goes to your guest list.';
+    const going = reply.going.value === 'yes';
+    const r = {
+      id: editing || VV.newId(), name: name.value.trim(), going, count: going ? +count.value : 0,
+      meals: going && meals ? $$('select', meals).map((s) => s.value) : [], note: $('#note').value.trim(),
+      code: guest?.code || '', at: new Date().toISOString(),
+    };
+    if (!VV.saveReply(r)) { out.textContent = 'This browser is blocking storage, so the reply was not saved. Turn off private browsing and try again.'; return; }
+    editing = r.id;
+    thank(r, true);
   });
 }
 

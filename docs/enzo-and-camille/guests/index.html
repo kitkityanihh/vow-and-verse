@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest list | Enzo &amp; Camille</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Figtree:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../../assets/couple.css">
+<style>:root{--color-paper:#11170F;--color-paper-2:#1E271A;--color-ink:#FBEBE2;--color-ink-2:#D2BDB0;--color-accent:#F3957C;--color-accent-ink:#1B110D;--color-rule:#3D4A35;--color-field:#3B1216;--color-field-ink:#FBE3D8;--font-display:"Gloock",Georgia, serif;--font-body:"Figtree",ui-sans-serif, system-ui, sans-serif;--font-names:var(--font-display);--body-size:1.0625rem;--sw-1:#F3957C;--sw-2:#7C2530;--sw-3:#3F5A37;--sw-4:#1D2430}</style>
+<link rel="stylesheet" href="../../assets/guests.css">
+</head>
+<body class="s-floral p-luxury c-enzo-and-camille desk">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="nav__n" href="../" aria-label="Enzo and Camille, back to the website">E<span>&amp;</span>C</a><a class="lnk" href="../#rsvp">Back to the website</a></header>
+<main id="main" class="wrap">
+  <h1>Guest list</h1>
+  <p class="desk__lead">Only Enzo and Camille would see this page, behind a password. It starts with a few example replies, and any reply you send from this browser joins them.</p>
+  <dl class="tally" id="tally"></dl>
+  <section class="block"><h2>Invitations</h2>
+    <form class="add" id="add" novalidate><div><label for="gname">Guest or family</label><input id="gname" autocomplete="off" aria-describedby="gname-e"></div><div><label for="gseats">Seats</label><input id="gseats" type="number" min="1" max="12" value="2"></div><button class="btn" type="submit">Create invitation</button><p class="help" id="gname-e" role="status"></p></form>
+    <div class="scroll"><table><thead><tr><th scope="col">Guest</th><th scope="col">Code</th><th scope="col">Seats</th><th scope="col">Status</th><th scope="col"><span class="vh">Link</span></th></tr></thead><tbody id="invites"></tbody></table></div></section>
+  <section class="block"><h2>Replies</h2>
+    <div class="tools"><div><label for="q">Search by name</label><input id="q" type="search" autocomplete="off"></div><div><label for="show">Show</label><select id="show"><option value="all">Everyone</option><option value="yes">Coming</option><option value="no">Not coming</option></select></div><button class="btn" type="button" id="csv">Download as spreadsheet</button></div>
+    <div class="scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Reply</th><th scope="col">Seats</th><th scope="col">Meals</th><th scope="col">Note</th><th scope="col"><span class="vh">Remove</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="help" id="none" role="status"></p></section>
+  <p class="desk__end">Replies are kept in this browser only. <button type="button" class="plain" id="reset">Start again with the examples</button></p>
+</main>
+<script type="application/json" id="wedding">{"slug":"enzo-and-camille","couple":"Enzo and Camille","rsvpBy":"June 1, 2027","max":3,"meals":["Braised short rib","Coconut sea bass","Charred squash and herbs"],"guests":[{"code":"PEONY","name":"Pia and guest","seats":2},{"code":"FERN3","name":"the Cruz family","seats":3}],"examples":[{"id":"example-1","name":"Rocco Bautista","going":true,"count":2,"meals":["Braised short rib","Coconut sea bass"],"note":"","code":"","at":"","example":true},{"id":"example-2","name":"Simone Lorenzo","going":true,"count":1,"meals":["Coconut sea bass"],"note":"No shellfish for me, please.","code":"","at":"","example":true},{"id":"example-3","name":"Amihan Cruz","going":false,"count":0,"meals":[],"note":"","code":"","at":"","example":true},{"id":"example-4","name":"Pia Roxas","going":true,"count":1,"meals":["Braised short rib"],"note":"Save me a dance.","code":"","at":"","example":true},{"id":"example-5","name":"Dani Cruz","going":true,"count":2,"meals":["Coconut sea bass","Charred squash and herbs"],"note":"","code":"","at":"","example":true}]}</script>
+<script src="../../assets/store.js" defer></script><script src="../../assets/guests.js" defer></script>
+</body></html>

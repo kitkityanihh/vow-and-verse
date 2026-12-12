@@ -33,9 +33,14 @@ writes the whole site to `docs/`, which GitHub Pages serves. Building needs Node
 
 Prices are in `src/couple.mjs`. The rest of the copy, the comparison table, the extras and the FAQ are at the top of `src/home.mjs`. Set `ORDER_EMAIL` there to turn the order button into an email.
 
-## What is a demo
+## What works, and where the limit is
 
-- RSVP forms check what guests type but do not send or store it. Real replies need a server and a database.
-- Sample guest codes are inside the page. Real codes must be checked on a server.
-- The order form adds up the price and copies the details. It takes no payment and sends nothing.
-- There is no admin dashboard yet.
+Every Signature and Luxury sample has a working RSVP. A guest replies, comes back later, changes the reply, and the couple sees it at `<slug>/guests/` with totals, search and a spreadsheet download. Luxury adds invitation codes, personal links and a meal for each seat, and the couple can create new invitations.
+
+GitHub Pages has no database, so replies and invitations stay in the browser that made them. To take real replies from many phones:
+
+- Replace the functions in `src/static/store.js` with calls to a server.
+- Put the guest list behind a login and check invitation codes on that server. Today both are visible to anyone.
+- Send the couple an email when a reply arrives.
+
+The order form on the business page adds up the price and copies the details. It takes no payment and sends nothing.

@@ -23,7 +23,8 @@
 <aside class="vv" aria-label="About this sample"><p>Sample website. Signature package, Modern Minimalist design.</p><a href="../#samples">Back to Vow &amp; Verse</a></aside>
 <header class="nav"><a class="nav__n" href="#top" aria-label="Jace and Mika, back to top">J<span>&amp;</span>M</a>
   <nav aria-label="Main"><a href="#story">Our story</a><a href="#details">Details</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a></nav>
-  <a class="btn btn--s" href="#rsvp">RSVP</a></header>
+  <a class="btn btn--s" href="#rsvp">RSVP</a>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Phone menu"><a href="#story">Our story</a><a href="#details">Details</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a></nav></details></header>
 
 <main id="main">
 <section class="hero hero--horizon" id="top">
@@ -48,7 +49,8 @@
 <figure class="band"><img src="../assets/photos/jace-and-mika/aerial.webp" srcset="../assets/photos/jace-and-mika/aerial-sm.webp 800w, ../assets/photos/jace-and-mika/aerial.webp 1600w" sizes="100vw" width="1600" height="1073" alt="The shoreline from above, with a row of chairs" loading="lazy" decoding="async"></figure>
 <section class="sec details" id="details"><div class="wrap">
     <h2>Saturday, June 5</h2>
-    <div class="details__in"><figure class="details__pic"><img src="../assets/photos/jace-and-mika/table.webp" srcset="../assets/photos/jace-and-mika/table-sm.webp 800w, ../assets/photos/jace-and-mika/table.webp 1289w" sizes="(min-width: 60rem) 50vw, 100vw" width="1289" height="1600" alt="The wedding table, set and lit" loading="lazy" decoding="async"></figure><article class="venue"><h3>Ceremony</h3><p class="venue__t">4:00 pm</p><p class="venue__n">The sandbar at low tide</p><p>General Luna, Siargao Island</p><a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=General%20Luna%20Siargao" target="_blank" rel="noopener">Open in Google Maps</a></article><article class="venue"><h3>Reception</h3><p class="venue__t">5:45 pm</p><p class="venue__n">The palm grove</p><p>200 m along the beach</p><a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=General%20Luna%20Siargao" target="_blank" rel="noopener">Open in Google Maps</a></article></div></div></section>
+    <div class="details__in"><figure class="details__pic"><img src="../assets/photos/jace-and-mika/table.webp" srcset="../assets/photos/jace-and-mika/table-sm.webp 800w, ../assets/photos/jace-and-mika/table.webp 1289w" sizes="(min-width: 60rem) 50vw, 100vw" width="1289" height="1600" alt="The wedding table, set and lit" loading="lazy" decoding="async"></figure><article class="venue"><h3>Ceremony</h3><p class="venue__t">4:00 pm</p><p class="venue__n">The sandbar at low tide</p><p>General Luna, Siargao Island</p><a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=General%20Luna%20Siargao" target="_blank" rel="noopener">Open in Google Maps</a></article><article class="venue"><h3>Reception</h3><p class="venue__t">5:45 pm</p><p class="venue__n">The palm grove</p><p>200 m along the beach</p><a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=General%20Luna%20Siargao" target="_blank" rel="noopener">Open in Google Maps</a></article></div>
+    <details class="map"><summary>Show the map</summary><iframe data-src="https://www.google.com/maps?q=General%20Luna%20Siargao&amp;z=15&amp;output=embed" title="Map of the ceremony venue" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></details></div></section>
 <section class="sec schedule field" id="schedule"><div class="wrap"><h2>The day, hour by hour</h2>
     <ol class="sched"><li><time>3:30 pm</time><h3>Boat drop-off</h3><p>Main jetty</p></li><li><time>4:00 pm</time><h3>Ceremony</h3><p>The sandbar</p></li><li><time>4:40 pm</time><h3>Sunset swim</h3><p>Optional, encouraged</p></li><li><time>5:45 pm</time><h3>Grill opens</h3><p>Palm grove</p></li><li><time>7:30 pm</time><h3>Dancing</h3><p>On the sand</p></li><li><time>11:00 pm</time><h3>Last van</h3><p>Back to General Luna</p></li></ol></div></section>
 <section class="sec entourage"><div class="wrap"><h2>Standing with us</h2>
@@ -61,17 +63,20 @@
 <section class="sec rsvp field" id="rsvp"><div class="wrap rsvp__in">
     <div class="rsvp__a"><h2>Will you be there?</h2><p>Please reply by May 1, 2027.</p>
     </div>
-    <form class="reply" novalidate>
+    <div class="rsvp__b"><form class="reply" novalidate>
       <div class="f"><label for="rname">Full name</label><input id="rname" name="name" autocomplete="name" required aria-describedby="rname-e"><p class="help err" id="rname-e"></p></div>
       <fieldset class="f seg"><legend>Your reply</legend><input type="radio" name="going" id="y" value="yes" checked><label for="y">Joyfully accepts</label><input type="radio" name="going" id="n" value="no"><label for="n">Regretfully declines</label></fieldset>
-      <div class="f going"><label for="rcount">Seats</label><select id="rcount" name="count"><option value="1">1</option><option value="2">2</option></select></div>
+      <div class="f going"><label for="rcount">Seats</label><select id="rcount" name="count"><option value="1">1</option></select></div>
       
       <div class="f f--w"><label for="note">A note to us (optional)</label><textarea id="note" name="note" rows="3"></textarea></div>
       <div class="f f--w"><button class="btn" type="submit">Send reply</button><p class="help" data-out role="status"></p></div>
-    </form></div></section>
+    </form>
+    <div class="done" tabindex="-1" hidden><h3></h3><p></p><div class="done__a"><button class="btn" type="button" data-edit>Change my reply</button><a class="lnk" href="guests/">See the couple’s guest list</a></div><p class="help">This sample keeps your reply in this browser. A live website also sends it to the couple.</p></div></div></div></section>
 </main>
 <footer class="foot"><p class="names">Jace <span class="amp">&amp;</span> Mika</p><p>June 5, 2027, General Luna, Siargao</p>
+  <p class="foot__s"><button class="btn" type="button" data-share>Share this website</button><span role="status" data-shared></span></p>
   <p class="foot__v">Jace and Mika are a fictional couple and their photographs were made with AI. <a href="../#samples">See all 12 samples</a> or <a href="../gabriel-and-hana/">open the next one, Gabriel and Hana</a>.</p></footer>
-<dialog class="lb" aria-label="Photograph"><img alt=""><button type="button" class="btn" data-x>Close</button></dialog>
+<dialog class="lb" aria-label="Photograph"><img alt=""><div class="lb__bar"><button type="button" class="btn" data-step="-1">Previous</button><span data-n aria-live="polite"></span><button type="button" class="btn" data-step="1">Next</button><button type="button" class="btn" data-x>Close</button></div></dialog>
+<script type="application/json" id="wedding">{"slug":"jace-and-mika","couple":"Jace and Mika","rsvpBy":"May 1, 2027","max":2,"meals":null,"guests":[],"examples":[{"id":"example-1","name":"Dodong Navarro","going":true,"count":2,"meals":[],"note":"","code":"","at":"","example":true},{"id":"example-2","name":"Hana Cho","going":true,"count":1,"meals":[],"note":"No shellfish for me, please.","code":"","at":"","example":true},{"id":"example-3","name":"Kiko Alvarez","going":false,"count":0,"meals":[],"note":"","code":"","at":"","example":true},{"id":"example-4","name":"Luz Tan","going":true,"count":1,"meals":[],"note":"Save me a dance.","code":"","at":"","example":true},{"id":"example-5","name":"Marga Sy","going":true,"count":2,"meals":[],"note":"","code":"","at":"","example":true}]}</script><script src="../assets/store.js" defer></script>
 <script src="../assets/couple.js" defer></script>
 </body></html>

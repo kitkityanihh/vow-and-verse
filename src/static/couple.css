@@ -472,3 +472,33 @@ input[aria-invalid] { border-style: dashed; }
   .hero--film .names { font-size: 12vw; }
   .hero--horizon .names { font-size: 13vw; }
 }
+
+/* Phone menu, map, meals, reply confirmation, share, lightbox bar */
+.menu { display: none; }
+.menu:not([open]) nav { display: none !important; }
+.map { margin-top: clamp(32px, 4vw, 56px); }
+.map summary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid var(--color-accent); border-radius: var(--radius-btn, 0); color: var(--color-accent); font-size: var(--text-sm); cursor: pointer; list-style: none; }
+.map summary::-webkit-details-marker { display: none; }
+.map summary:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+.map iframe { display: block; width: 100%; height: min(60vh, 440px); margin-top: 24px; border: 0; background: var(--color-paper-2); }
+.s-classic .map, .s-floral .map { text-align: center; }
+.meals { border: 0; margin: 0; padding: 0; min-width: 0; grid-column: 1 / -1; }
+.meals div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; }
+.reply[hidden], .code[hidden] { display: none; }
+.done { outline: none; }
+.done h3 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.done > p { margin-top: 12px; max-width: 34em; }
+.done__a { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
+.done .help { margin-top: 28px; }
+.foot__s { display: grid; justify-items: inherit; gap: 8px; margin-top: 24px; }
+.lb__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 12px; color: var(--on-photo); font-size: var(--text-sm); }
+.lb { overflow: hidden; padding: 6px; } .lb img { max-height: 76vh; }
+.lb .lb__bar .btn { margin: 0; padding-inline: 18px; }
+@media (max-width: 56rem) {
+  .nav { gap: 8px; }
+  .menu { display: block; }
+  .menu summary { display: flex; align-items: center; min-height: 44px; padding-left: 10px; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .nav .menu nav { position: absolute; inset: 100% 0 auto; display: grid; gap: 0; padding: 8px var(--gutter) 24px; background: var(--color-paper); color: var(--color-ink); }
+  .nav .menu nav a { padding-block: 12px; font: 400 1.5rem/1.2 var(--font-display); border-top: 1px solid var(--color-rule); }
+}

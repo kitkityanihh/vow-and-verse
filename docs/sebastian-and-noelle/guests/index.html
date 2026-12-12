@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest list | Sebastian &amp; Noelle</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600&amp;family=Spectral:wght@300;400;500&amp;display=swap">
+<link rel="stylesheet" href="../../assets/couple.css">
+<style>:root{--color-paper:#EAEDEA;--color-paper-2:#D6DCD8;--color-ink:#19211F;--color-ink-2:#4A5652;--color-accent:#2F4A43;--color-accent-ink:#EFF3F0;--color-rule:#B3BDB8;--color-field:#151C1A;--color-field-ink:#DFE6E2;--font-display:"Antonio",ui-sans-serif, system-ui, sans-serif;--font-body:"Spectral",Georgia, serif;--font-names:var(--font-display);--body-size:1.125rem;--sw-1:#4B5855;--sw-2:#5F6F53;--sw-3:#C8CBC3;--sw-4:#191C1B}</style>
+<link rel="stylesheet" href="../../assets/guests.css">
+</head>
+<body class="s-editorial p-luxury c-sebastian-and-noelle desk">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="nav__n" href="../" aria-label="Sebastian and Noelle, back to the website">S<span>&amp;</span>N</a><a class="lnk" href="../#rsvp">Back to the website</a></header>
+<main id="main" class="wrap">
+  <h1>Guest list</h1>
+  <p class="desk__lead">Only Sebastian and Noelle would see this page, behind a password. It starts with a few example replies, and any reply you send from this browser joins them.</p>
+  <dl class="tally" id="tally"></dl>
+  <section class="block"><h2>Invitations</h2>
+    <form class="add" id="add" novalidate><div><label for="gname">Guest or family</label><input id="gname" autocomplete="off" aria-describedby="gname-e"></div><div><label for="gseats">Seats</label><input id="gseats" type="number" min="1" max="12" value="2"></div><button class="btn" type="submit">Create invitation</button><p class="help" id="gname-e" role="status"></p></form>
+    <div class="scroll"><table><thead><tr><th scope="col">Guest</th><th scope="col">Code</th><th scope="col">Seats</th><th scope="col">Status</th><th scope="col"><span class="vh">Link</span></th></tr></thead><tbody id="invites"></tbody></table></div></section>
+  <section class="block"><h2>Replies</h2>
+    <div class="tools"><div><label for="q">Search by name</label><input id="q" type="search" autocomplete="off"></div><div><label for="show">Show</label><select id="show"><option value="all">Everyone</option><option value="yes">Coming</option><option value="no">Not coming</option></select></div><button class="btn" type="button" id="csv">Download as spreadsheet</button></div>
+    <div class="scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Reply</th><th scope="col">Seats</th><th scope="col">Meals</th><th scope="col">Note</th><th scope="col"><span class="vh">Remove</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="help" id="none" role="status"></p></section>
+  <p class="desk__end">Replies are kept in this browser only. <button type="button" class="plain" id="reset">Start again with the examples</button></p>
+</main>
+<script type="application/json" id="wedding">{"slug":"sebastian-and-noelle","couple":"Sebastian and Noelle","rsvpBy":"November 15, 2027","max":2,"meals":["Beef and root vegetable stew","Catch of the day","Uved balls, meatless"],"guests":[{"code":"HILL12","name":"Tess and guest","seats":2},{"code":"TAKE1","name":"Ivo","seats":1}],"examples":[{"id":"example-1","name":"Dante Castillo","going":true,"count":2,"meals":["Beef and root vegetable stew","Catch of the day"],"note":"","code":"","at":"","example":true},{"id":"example-2","name":"Margaux Hidalgo","going":true,"count":1,"meals":["Catch of the day"],"note":"No shellfish for me, please.","code":"","at":"","example":true},{"id":"example-3","name":"Ivo Reyes","going":false,"count":0,"meals":[],"note":"","code":"","at":"","example":true},{"id":"example-4","name":"Tess Manalo","going":true,"count":1,"meals":["Beef and root vegetable stew"],"note":"Save me a dance.","code":"","at":"","example":true},{"id":"example-5","name":"Cha Evangelista","going":true,"count":2,"meals":["Catch of the day","Uved balls, meatless"],"note":"","code":"","at":"","example":true}]}</script>
+<script src="../../assets/store.js" defer></script><script src="../../assets/guests.js" defer></script>
+</body></html>

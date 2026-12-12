@@ -1,6 +1,8 @@
 // Renders one couple's website from its JSON file.
 // The package decides which sections exist; the style and theme decide how they look.
 
+import { config, renderGuests } from './guests.mjs';
+
 export const PACKAGES = {
   essential: { name: 'Essential', price: '1,499' },
   signature: { name: 'Signature', price: '2,999' },
@@ -44,6 +46,32 @@ export function ics(c) {
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vow and Verse//Sample//EN', 'BEGIN:VEVENT',
     `UID:${c.slug}@vow-and-verse-sample`, `DTSTAMP:${d.ics}`, `DTSTART:${d.ics}`, `DTEND:${d.icsEnd}`,
     `SUMMARY:${c.a} and ${c.b}'s wedding (sample)`, `LOCATION:${c.place.replace(/,/g, '\\,')}`, 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+}
+
+// Icon, fonts, shared styles and the couple's own colours, for any page of theirs
+function themeHead(c, root) {
+  const t = c.theme;
+  const fams = [...new Set([t.display, t.body, t.names].filter(Boolean))].map((f) => font(f, WEIGHTS[f])).join('&amp;');
+  const serif = (f) => (/Grotesk|Grotesque|Karla|Jost|Mulish|Figtree|Antonio|Tenor/.test(f) ? 'ui-sans-serif, system-ui, sans-serif' : 'Georgia, serif');
+  return `<link rel="icon" href="${root}/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fams}&amp;display=swap">
+<link rel="stylesheet" href="${root}/assets/couple.css">
+<style>:root{--color-paper:${t.paper};--color-paper-2:${t.paper2};--color-ink:${t.ink};--color-ink-2:${t.ink2};--color-accent:${t.accent};--color-accent-ink:${t.accentInk};--color-rule:${t.rule};--color-field:${t.field};--color-field-ink:${t.fieldInk};--font-display:"${t.display}",${serif(t.display)};--font-body:"${t.body}",${serif(t.body)};--font-names:${t.names ? `"${t.names}",cursive` : 'var(--font-display)'};--body-size:${t.bodySize};${c.dress ? c.dress.colors.map(([, h], i) => `--sw-${i + 1}:${h}`).join(';') : ''}}</style>`;
+}
+
+export function renderGuestList(c) {
+  return renderGuests(c, {
+    plain: `${c.a} and ${c.b}`,
+    head: `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest list | ${c.a} &amp; ${c.b}</title>
+<meta name="robots" content="noindex">
+${themeHead(c, '../..')}`,
+  });
 }
 
 export function renderCouple(c, photos, siteUrl, next) {
@@ -103,7 +131,8 @@ export function renderCouple(c, photos, siteUrl, next) {
   const venue = (v, label) => `<article class="venue"><h3>${label}</h3><p class="venue__t">${v.time}</p><p class="venue__n">${v.venue}</p><p>${v.address}</p><a class="lnk" href="${map(v)}" target="_blank" rel="noopener">Open in Google Maps</a></article>`;
   const details = `<section class="sec details" id="details"><div class="wrap">
     <h2>${d.weekday}, ${d.month} ${d.day}</h2>
-    <div class="details__in"><figure class="details__pic">${img(c.details)}</figure>${venue(c.ceremony, 'Ceremony')}${venue(c.reception, 'Reception')}</div></div></section>`;
+    <div class="details__in"><figure class="details__pic">${img(c.details)}</figure>${venue(c.ceremony, 'Ceremony')}${venue(c.reception, 'Reception')}</div>
+    <details class="map"><summary>Show the map</summary><iframe data-src="https://www.google.com/maps?q=${encodeURIComponent(c.ceremony.q)}&amp;z=15&amp;output=embed" title="Map of the ceremony venue" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></details></div></section>`;
 
   const save = lux ? `<section class="sec save"><div class="wrap save__in"><p class="save__date" aria-hidden="true">${d.num.map((n) => `<span>${n}</span>`).join('')}</p>
     <div><h2>Save the date</h2><p>${c.intro}</p><a class="btn" href="save-the-date.ics" download>Add to my calendar</a></div></div></section>` : '';
@@ -123,22 +152,18 @@ export function renderCouple(c, photos, siteUrl, next) {
 
   const faq = lux ? `<section class="sec faq" id="faq"><div class="wrap faq__in"><h2>Good to know</h2><div>${c.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
 
-  const seats = Array.from({ length: sig ? c.rsvp.max : 0 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
   const rsvp = sig ? `<section class="sec rsvp field" id="rsvp"><div class="wrap rsvp__in">
     <div class="rsvp__a"><h2>Will you be there?</h2><p>Please reply by ${c.rsvp.by}.</p>
-    ${lux ? `<form class="code" data-guests='${esc(JSON.stringify(c.guests))}' novalidate><label for="code">Your invitation code</label><div class="row"><input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-help"><button class="btn btn--q" type="submit">Find my seats</button></div><p class="help" id="code-help" role="status">Try the sample codes ${c.guests.map((g) => g.code).join(' or ')}.</p></form>` : ''}</div>
-    <form class="reply" novalidate>
+    ${lux ? `<form class="code" novalidate><label for="code">Your invitation code</label><div class="row"><input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-help"><button class="btn btn--q" type="submit">Find my seats</button></div><p class="help" id="code-help" role="status">Try the sample codes ${c.guests.map((g) => g.code).join(' or ')}.</p></form>` : ''}</div>
+    <div class="rsvp__b"><form class="reply" novalidate>
       <div class="f"><label for="rname">Full name</label><input id="rname" name="name" autocomplete="name" required aria-describedby="rname-e"><p class="help err" id="rname-e"></p></div>
       <fieldset class="f seg"><legend>Your reply</legend><input type="radio" name="going" id="y" value="yes" checked><label for="y">Joyfully accepts</label><input type="radio" name="going" id="n" value="no"><label for="n">Regretfully declines</label></fieldset>
-      <div class="f going"><label for="rcount">Seats</label><select id="rcount" name="count">${seats}</select></div>
-      ${lux ? `<div class="f going"><label for="meal">Meal</label><select id="meal" name="meal">${c.meals.map((m) => `<option>${m}</option>`).join('')}</select></div>` : ''}
+      <div class="f going"><label for="rcount">Seats</label><select id="rcount" name="count"><option value="1">1</option></select></div>
+      ${lux ? `<fieldset class="f going meals"><legend>Meals</legend><div></div></fieldset>` : ''}
       <div class="f f--w"><label for="note">${lux ? 'Allergies, or a note to us' : 'A note to us'} (optional)</label><textarea id="note" name="note" rows="3"></textarea></div>
       <div class="f f--w"><button class="btn" type="submit">Send reply</button><p class="help" data-out role="status"></p></div>
-    </form></div></section>` : '';
-
-  const t = c.theme;
-  const fams = [...new Set([t.display, t.body, t.names].filter(Boolean))].map((f) => font(f, WEIGHTS[f])).join('&amp;');
-  const serif = (f) => (/Grotesk|Grotesque|Karla|Jost|Mulish|Figtree|Antonio|Tenor/.test(f) ? 'ui-sans-serif, system-ui, sans-serif' : 'Georgia, serif');
+    </form>
+    <div class="done" tabindex="-1" hidden><h3></h3><p></p><div class="done__a"><button class="btn" type="button" data-edit>Change my reply</button><a class="lnk" href="guests/">See the couple’s guest list</a></div><p class="help">This sample keeps your reply in this browser. A live website also sends it to the couple.</p></div></div></div></section>` : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -148,16 +173,12 @@ export function renderCouple(c, photos, siteUrl, next) {
 <title>${names} | ${d.long}</title>
 <meta name="description" content="${esc(c.intro)} ${d.long}, ${c.place}. A sample wedding website by Vow &amp; Verse.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="${t.paper}">
+<meta name="theme-color" content="${c.theme.paper}">
 <meta property="og:title" content="${names}, ${d.long}">
 <meta property="og:description" content="${esc(c.intro)}">
 <meta property="og:image" content="${siteUrl}/assets/photos/${c.slug}/${c.band}.webp">
 <meta property="og:type" content="website">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fams}&amp;display=swap">
-<link rel="stylesheet" href="../assets/couple.css">
-<style>:root{--color-paper:${t.paper};--color-paper-2:${t.paper2};--color-ink:${t.ink};--color-ink-2:${t.ink2};--color-accent:${t.accent};--color-accent-ink:${t.accentInk};--color-rule:${t.rule};--color-field:${t.field};--color-field-ink:${t.fieldInk};--font-display:"${t.display}",${serif(t.display)};--font-body:"${t.body}",${serif(t.body)};--font-names:${t.names ? `"${t.names}",cursive` : 'var(--font-display)'};--body-size:${t.bodySize};${sig ? c.dress.colors.map(([, h], i) => `--sw-${i + 1}:${h}`).join(';') : ''}}</style>
+${themeHead(c, '..')}
 <script>document.documentElement.classList.add('js');if(/[?&]shot/.test(location.search))document.documentElement.classList.add('shot');</script>
 </head>
 <body class="s-${c.style} p-${c.pkg} c-${c.slug}">
@@ -165,14 +186,17 @@ export function renderCouple(c, photos, siteUrl, next) {
 <aside class="vv" aria-label="About this sample"><p>Sample website. ${PACKAGES[c.pkg].name} package, ${STYLES[c.style]} design.</p><a href="../#samples">Back to Vow &amp; Verse</a></aside>
 <header class="nav"><a class="nav__n" href="#top" aria-label="${plain}, back to top">${c.a[0]}<span>&amp;</span>${c.b[0]}</a>
   <nav aria-label="Main">${links.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}</nav>
-  ${sig ? '<a class="btn btn--s" href="#rsvp">RSVP</a>' : '<a class="btn btn--s" href="#details">Get directions</a>'}</header>
+  ${sig ? '<a class="btn btn--s" href="#rsvp">RSVP</a>' : '<a class="btn btn--s" href="#details">Get directions</a>'}
+  <details class="menu"><summary>Menu</summary><nav aria-label="Phone menu">${links.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}${sig ? '<a href="#rsvp">RSVP</a>' : ''}</nav></details></header>
 ${lux ? `<template id="opening"><div class="open open--${c.opening}" role="dialog" aria-modal="true" aria-label="Invitation"><div class="open__p open__p1"></div><div class="open__p open__p2"></div><div class="open__c">${mono}<p class="names">${c.a} <span class="amp">&amp;</span> ${c.b}</p><button class="btn" type="button">Open the invitation</button></div></div></template>` : ''}
 <main id="main">
 ${[hero, welcome, story, band, details, save, schedule, entourage, dress, gal, faq, rsvp].filter(Boolean).join('\n')}
 </main>
 <footer class="foot"><p class="names">${c.a} <span class="amp">&amp;</span> ${c.b}</p><p>${d.long}, ${c.place}</p>
+  <p class="foot__s"><button class="btn" type="button" data-share>Share this website</button><span role="status" data-shared></span></p>
   <p class="foot__v">${plain} are a fictional couple and their photographs were made with AI. <a href="../#samples">See all 12 samples</a> or <a href="../${next.slug}/">open the next one, ${next.a} and ${next.b}</a>.</p></footer>
-<dialog class="lb" aria-label="Photograph"><img alt=""><button type="button" class="btn" data-x>Close</button></dialog>
+<dialog class="lb" aria-label="Photograph"><img alt=""><div class="lb__bar"><button type="button" class="btn" data-step="-1">Previous</button><span data-n aria-live="polite"></span><button type="button" class="btn" data-step="1">Next</button><button type="button" class="btn" data-x>Close</button></div></dialog>
+${sig ? `<script type="application/json" id="wedding">${config(c)}</script><script src="../assets/store.js" defer></script>` : ''}
 <script src="../assets/couple.js" defer></script>
 </body></html>
 `;

@@ -164,7 +164,7 @@ export function renderHome({ couples, SITE_URL }) {
 
 <div id="samples" class="samples">
   <div class="container samples__head"><h2>Twelve sample websites, four for every package</h2>
-  <p>Open any of them and scroll, tap and reply as a guest would. The couples are invented and the photographs were made with AI, so no real wedding is on show.</p></div>
+  <p>Open any of them, send an RSVP as a guest, then see it arrive in the couple’s guest list. The couples are invented and the photographs were made with AI, so no real wedding is on show.</p></div>
   ${['essential', 'signature', 'luxury'].map(band).join('\n  ')}
 </div>
 
