@@ -143,8 +143,8 @@ export function renderCouple(c, photos, siteUrl, next) {
       <p class="inv__when"><span>${c.style === 'classic' ? inWords : `${d.weekday}, <span class="nb">${d.long}</span>`}</span> <span>${c.ceremony.time}</span></p>
       <p class="inv__where"><strong>${c.ceremony.venue}</strong>${c.ceremony.address}</p>
       <p class="inv__after">Reception to follow: ${c.reception.venue}, ${c.reception.time.replace(/^\D/, (x) => x.toLowerCase())}.</p>
-      ${sig ? `<div class="inv__act"><a class="btn" href="#rsvp" data-say="yes">Joyfully accept</a><a class="btn btn--o" href="#rsvp" data-say="no">Regretfully decline</a><p>Please reply by ${c.rsvp.by}.</p></div>
-      <div class="inv__did"><p data-did></p><a class="lnk" href="#rsvp">See or change my reply</a></div>` : '<div class="inv__act"><a class="btn" href="#details">See the venues and directions</a></div>'}
+      <div class="inv__act"><a class="btn" href="#rsvp" data-say="yes">Joyfully accept</a><a class="btn btn--o" href="#rsvp" data-say="no">Regretfully decline</a><p>Please reply by ${c.rsvp.by}.</p></div>
+      <div class="inv__did"><p data-did></p><a class="lnk" href="#rsvp">See or change my reply</a></div>
     </div></div></section>`;
 
   const welcome = sig ? `<section class="sec welcome"><div class="wrap"><p class="welcome__big">${c.welcome}</p><p class="welcome__sign names-small">${names}</p></div></section>`
@@ -182,7 +182,7 @@ export function renderCouple(c, photos, siteUrl, next) {
 
   const faq = lux ? `<section class="sec faq" id="faq"><div class="wrap faq__in"><h2>Good to know</h2><div>${c.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
 
-  const rsvp = sig ? `<section class="sec rsvp field" id="rsvp"><div class="wrap rsvp__in">
+  const rsvp = `<section class="sec rsvp field" id="rsvp"><div class="wrap rsvp__in">
     <div class="rsvp__a"><h2>Will you be there?</h2><p>Please reply by ${c.rsvp.by}.</p>
     ${lux ? `<form class="code" novalidate><label for="code">Your invitation code</label><div class="row"><input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-help"><button class="btn btn--q" type="submit">Find my seats</button></div><p class="help" id="code-help" role="status">Try the sample codes ${c.guests.map((g) => g.code).join(' or ')}.</p></form>` : ''}</div>
     <div class="rsvp__b"><form class="reply" novalidate>
@@ -190,10 +190,10 @@ export function renderCouple(c, photos, siteUrl, next) {
       <fieldset class="f seg"><legend>Your reply</legend><input type="radio" name="going" id="y" value="yes" checked><label for="y">Joyfully accepts</label><input type="radio" name="going" id="n" value="no"><label for="n">Regretfully declines</label></fieldset>
       <div class="f going"><label for="rcount">Seats</label><select id="rcount" name="count"><option value="1">1</option></select></div>
       ${lux ? `<fieldset class="f going meals"><legend>Meals</legend><div></div></fieldset>` : ''}
-      <div class="f f--w"><label for="note">${lux ? 'Allergies, or a note to us' : 'A note to us'} (optional)</label><textarea id="note" name="note" rows="3"></textarea></div>
+      ${sig ? `<div class="f f--w"><label for="note">${lux ? 'Allergies, or a note to us' : 'A note to us'} (optional)</label><textarea id="note" name="note" rows="3"></textarea></div>` : ''}
       <div class="f f--w"><button class="btn" type="submit">Send reply</button><p class="help" data-out role="status"></p></div>
     </form>
-    <div class="done" tabindex="-1" hidden><h3></h3><p></p><div class="done__a"><button class="btn" type="button" data-edit>Change my reply</button><a class="lnk" href="guests/">See the couple’s guest list</a></div><p class="help">This sample keeps your reply in this browser. A live website also sends it to the couple.</p></div></div></div></section>` : '';
+    <div class="done" tabindex="-1" hidden><h3></h3><p></p><div class="done__a"><button class="btn" type="button" data-edit>Change my reply</button><a class="lnk" href="guests/">See the couple’s guest list</a></div><p class="help">This sample keeps your reply in this browser. A live website also sends it to the couple.</p></div></div></div></section>`;
 
   return `<!doctype html>
 <html lang="en">
@@ -205,7 +205,7 @@ export function renderCouple(c, photos, siteUrl, next) {
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="${c.theme.paper}">
 <meta property="og:title" content="You are invited to the wedding of ${names}">
-<meta property="og:description" content="${d.weekday}, ${d.long}, ${c.place}. ${sig ? `Please reply by ${c.rsvp.by}.` : 'Open for the venues and directions.'}">
+<meta property="og:description" content="${d.weekday}, ${d.long}, ${c.place}. Please reply by ${c.rsvp.by}.">
 <meta property="og:image" content="${siteUrl}/assets/photos/${c.slug}/${c.band}.webp">
 <meta property="og:type" content="website">
 ${themeHead(c, '..')}
@@ -216,8 +216,8 @@ ${themeHead(c, '..')}
 <aside class="vv" aria-label="About this sample"><p>Sample invitation website. ${PACKAGES[c.pkg].name} package, ${STYLES[c.style]} design.</p><a href="../#samples">Back to Vow &amp; Verse</a></aside>
 <header class="nav"><a class="nav__n" href="#top" aria-label="${plain}, back to top">${c.a[0]}<span>&amp;</span>${c.b[0]}</a>
   <nav aria-label="Main">${links.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}</nav>
-  ${sig ? '<a class="btn btn--s" href="#rsvp">RSVP</a>' : '<a class="btn btn--s" href="#details">Get directions</a>'}
-  <details class="menu"><summary>Menu</summary><nav aria-label="Phone menu">${links.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}${sig ? '<a href="#rsvp">RSVP</a>' : ''}</nav></details></header>
+  <a class="btn btn--s" href="#rsvp">RSVP</a>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Phone menu">${links.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}<a href="#rsvp">RSVP</a></nav></details></header>
 ${lux ? `<template id="opening">${door}</template>` : ''}
 <main id="main">
 ${[hero, invitation, welcome, story, band, details, save, schedule, entourage, dress, gal, faq, rsvp].filter(Boolean).join('\n')}
@@ -226,7 +226,7 @@ ${[hero, invitation, welcome, story, band, details, save, schedule, entourage, d
   <p class="foot__s"><button class="btn" type="button" data-share>Share this invitation</button><span role="status" data-shared></span></p>
   <p class="foot__v">${plain} are a fictional couple and their photographs were made with AI. <a href="../#samples">See all 12 samples</a> or <a href="../${next.slug}/">open the next one, ${next.a} and ${next.b}</a>.</p></footer>
 <dialog class="lb" aria-label="Photograph"><img alt=""><div class="lb__bar"><button type="button" class="btn" data-step="-1">Previous</button><span data-n aria-live="polite"></span><button type="button" class="btn" data-step="1">Next</button><button type="button" class="btn" data-x>Close</button></div></dialog>
-${sig ? `<script type="application/json" id="wedding">${config(c)}</script><script src="../assets/store.js" defer></script>` : ''}
+<script type="application/json" id="wedding">${config(c)}</script><script src="../assets/store.js" defer></script>
 <script src="../assets/couple.js" defer></script>
 </body></html>
 `;

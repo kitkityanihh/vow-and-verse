@@ -27,7 +27,7 @@ const write = (p, s) => { const f = path.join(out, p); fs.mkdirSync(path.dirname
 
 couples.forEach((c, i) => {
   write(`${c.slug}/index.html`, renderCouple(c, photos, SITE_URL, couples[(i + 1) % couples.length]));
-  if (c.pkg !== 'essential') write(`${c.slug}/guests/index.html`, renderGuestList(c));
+  write(`${c.slug}/guests/index.html`, renderGuestList(c));
   if (c.pkg === 'luxury') write(`${c.slug}/save-the-date.ics`, ics(c));
 });
 

@@ -33,7 +33,7 @@ writes the whole site to `docs/`, which GitHub Pages serves. Building needs Node
 
 Every sample opens with a formal invitation right after the first screen. Its wording is the `invitation` object in the couple's JSON: `hosts` (one line each), `ask` (the request) and, for the minimal and editorial designs, `pic` (the photograph beside it). Names, date, venues and the reply-by date come from the rest of the file.
 
-In Signature and Luxury the guest accepts or declines there, and the answer is already chosen when the form appears. A Luxury guest who arrives on a personal link sees the invitation addressed to them by name.
+The guest accepts or declines there, and the answer is already chosen when the form appears. A Luxury guest who arrives on a personal link sees the invitation addressed to them by name.
 
 ### The doors
 
@@ -45,7 +45,7 @@ Prices are in `src/couple.mjs`. The rest of the copy, the comparison table, the 
 
 ## What works, and where the limit is
 
-Every Signature and Luxury sample has a working RSVP. A guest replies, comes back later, changes the reply, and the couple sees it at `<slug>/guests/` with totals, search and a spreadsheet download. Luxury adds invitation codes, personal links and a meal for each seat, and the couple can create new invitations.
+Every sample has a working RSVP. Essential keeps it simple: name, reply and seats, with a plain guest list. Signature adds notes, search and a spreadsheet. A guest replies, comes back later, changes the reply, and the couple sees it at `<slug>/guests/` with totals. Luxury adds invitation codes, personal links and a meal for each seat, and the couple can create new invitations.
 
 GitHub Pages has no database, so replies and invitations stay in the browser that made them. To take real replies from many phones:
 

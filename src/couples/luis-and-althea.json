@@ -24,6 +24,7 @@
     "bodySize": "1.0625rem"
   },
   "invitation": {"hosts":["Together with our families"],"ask":"we would love you to be there when we marry"},
+  "rsvp": {"by":"March 10, 2027","max":4,"examples":["Rosa Santiago","Mark Ramos","Joy Evangelista","Dennis Ramos","Pia Santiago"]},
   "intro": "April is when the whole farm flowers at once. We would love you to see it with us.",
   "story": [
     {

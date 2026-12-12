@@ -23,6 +23,7 @@
     "bodySize": "1.0625rem"
   },
   "invitation": {"hosts":["The families Aquino and Dizon"],"ask":"invite you to the wedding of","pic":"walk"},
+  "rsvp": {"by":"October 20, 2027","max":2,"examples":["Isabel Dizon","Gino Aquino","Lorna Dizon","Carlo Mercado","Bianca Aquino"]},
   "intro": "An evening above the lake, with the people we would call first.",
   "story": [
     {

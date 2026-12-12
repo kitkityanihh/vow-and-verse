@@ -2,8 +2,8 @@
 
 // Example replies so the list is not empty. Names come from the couple's own entourage.
 export function examples(c) {
-  const people = c.entourage.flatMap(([, n]) => n).filter((n) => !/,| and /.test(n)).slice(0, 5);
-  const notes = ['', 'No shellfish for me, please.', '', 'Save me a dance.', ''];
+  const people = (c.rsvp.examples || c.entourage.flatMap(([, n]) => n)).filter((n) => !/,| and /.test(n)).slice(0, 5);
+  const notes = c.pkg === 'essential' ? Array(5).fill('') : ['', 'No shellfish for me, please.', '', 'Save me a dance.', ''];
   return people.map((name, i) => {
     const going = i !== 2;
     const count = going ? (i % 2 ? 1 : Math.min(2, c.rsvp.max)) : 0;
@@ -12,11 +12,12 @@ export function examples(c) {
 }
 
 export const config = (c) => JSON.stringify({
-  slug: c.slug, couple: `${c.a} and ${c.b}`, rsvpBy: c.rsvp.by, max: c.rsvp.max, meals: c.meals || null, guests: c.guests || [], examples: examples(c),
+  slug: c.slug, couple: `${c.a} and ${c.b}`, rsvpBy: c.rsvp.by, max: c.rsvp.max, meals: c.meals || null, notes: c.pkg !== 'essential', guests: c.guests || [], examples: examples(c),
 }).replace(/</g, '\\u003c');
 
 export function renderGuests(c, { head, plain }) {
   const lux = c.pkg === 'luxury';
+  const sig = c.pkg !== 'essential'; // Essential has the plain list: who, reply, seats
   return `${head}
 <link rel="stylesheet" href="../../assets/guests.css">
 </head>
@@ -31,8 +32,8 @@ export function renderGuests(c, { head, plain }) {
     <form class="add" id="add" novalidate><div><label for="gname">Guest or family</label><input id="gname" autocomplete="off" aria-describedby="gname-e"></div><div><label for="gseats">Seats</label><input id="gseats" type="number" min="1" max="12" value="2"></div><button class="btn" type="submit">Create invitation</button><p class="help" id="gname-e" role="status"></p></form>
     <div class="scroll"><table><thead><tr><th scope="col">Guest</th><th scope="col">Code</th><th scope="col">Seats</th><th scope="col">Status</th><th scope="col"><span class="vh">Link</span></th></tr></thead><tbody id="invites"></tbody></table></div></section>` : ''}
   <section class="block"><h2>Replies</h2>
-    <div class="tools"><div><label for="q">Search by name</label><input id="q" type="search" autocomplete="off"></div><div><label for="show">Show</label><select id="show"><option value="all">Everyone</option><option value="yes">Coming</option><option value="no">Not coming</option></select></div><button class="btn" type="button" id="csv">Download as spreadsheet</button></div>
-    <div class="scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Reply</th><th scope="col">Seats</th>${lux ? '<th scope="col">Meals</th>' : ''}<th scope="col">Note</th><th scope="col"><span class="vh">Remove</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    ${sig ? `<div class="tools"><div><label for="q">Search by name</label><input id="q" type="search" autocomplete="off"></div><div><label for="show">Show</label><select id="show"><option value="all">Everyone</option><option value="yes">Coming</option><option value="no">Not coming</option></select></div><button class="btn" type="button" id="csv">Download as spreadsheet</button></div>` : ''}
+    <div class="scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Reply</th><th scope="col">Seats</th>${lux ? '<th scope="col">Meals</th>' : ''}${sig ? '<th scope="col">Note</th>' : ''}<th scope="col"><span class="vh">Remove</span></th></tr></thead><tbody id="rows"></tbody></table></div>
     <p class="help" id="none" role="status"></p></section>
   <p class="desk__end">Replies are kept in this browser only. <button type="button" class="plain" id="reset">Start again with the examples</button></p>
 </main>

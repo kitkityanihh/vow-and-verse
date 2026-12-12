@@ -11,6 +11,7 @@ function tally(list) {
 }
 
 function visible() {
+  if (!$('#q')) return VV.replies();
   const q = $('#q').value.trim().toLowerCase(), show = $('#show').value;
   return VV.replies().filter((r) => r.name.toLowerCase().includes(q) && (show === 'all' || r.going === (show === 'yes')));
 }
@@ -22,7 +23,7 @@ function draw() {
     const tr = el('tr');
     tr.append(el('td', r.name, 'Name'), el('td', r.going ? 'Coming' : 'Not coming', 'Reply'), el('td', r.count || '0', 'Seats'));
     if (cfg.meals) tr.append(el('td', (r.meals || []).join(', ') || 'None', 'Meals'));
-    tr.append(el('td', r.note || '', 'Note'));
+    if (cfg.notes) tr.append(el('td', r.note || '', 'Note'));
     const last = el('td'); last.append(button('Remove', `Remove ${r.name}`, () => { VV.saveReplies(VV.replies().filter((x) => x.id !== r.id)); draw(); })); tr.append(last);
     return tr;
   }));
@@ -44,8 +45,8 @@ function drawInvites(replies) {
   }));
 }
 
-$('#q').addEventListener('input', draw);
-$('#show').addEventListener('change', draw);
+$('#q')?.addEventListener('input', draw);
+$('#show')?.addEventListener('change', draw);
 $('#reset').addEventListener('click', () => { VV.reset(); draw(); });
 
 $('#add')?.addEventListener('submit', (e) => {
@@ -62,7 +63,7 @@ $('#add')?.addEventListener('submit', (e) => {
   name.value = ''; draw();
 });
 
-$('#csv').addEventListener('click', () => {
+$('#csv')?.addEventListener('click', () => {
   // A leading quote stops spreadsheets from running a name or note as a formula
   const safe = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; return `"${s.replace(/"/g, '""')}"`; };
   const head = ['Name', 'Reply', 'Seats', ...(cfg.meals ? ['Meals', 'Code'] : []), 'Note'];

@@ -35,3 +35,4 @@
   .desk td:last-child::before { content: none; }
   .tools > *, .add > * { flex: 1 1 100%; max-width: none !important; }
 }
+.c-luis-and-althea .tally dd { font-family: var(--font-body); }

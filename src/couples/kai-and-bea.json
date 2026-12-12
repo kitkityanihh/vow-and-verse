@@ -23,6 +23,7 @@
     "bodySize": "1.0625rem"
   },
   "invitation": {"hosts":["You are invited"],"ask":"to the wedding of","pic":"close"},
+  "rsvp": {"by":"February 6, 2027","max":2,"examples":["Jun Ocampo","Trisha Lim","Paolo Reyes","Nico Sy","Andi Ramirez"]},
   "intro": "Forty chairs, one rooftop, no long speeches. Come hungry.",
   "story": [
     {

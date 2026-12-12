@@ -9,11 +9,11 @@ const peso = (n) => `₱${n.toLocaleString('en-US')}`;
 const INCLUDES = {
   essential: {
     line: 'A beautiful, simple digital wedding invitation.',
-    list: ['Your formal invitation', 'Names, date and live countdown', 'Your love story', 'Ceremony and reception with maps', 'Up to 10 photos', 'One revision'],
+    list: ['Your formal invitation', 'Simple RSVP and a guest list', 'Names, date and live countdown', 'Your love story', 'Ceremony and reception with maps', 'Up to 10 photos', 'One revision'],
   },
   signature: {
-    line: 'An invitation your guests can answer.',
-    list: ['Everything in Essential', 'Online RSVP form', 'Entourage, schedule and dress code', 'Gift preferences', 'Up to 30 photos', 'Two revisions'],
+    line: 'The full invitation, with every detail of the day.',
+    list: ['Everything in Essential', 'Notes from guests, and a spreadsheet of replies', 'Entourage, schedule and dress code', 'Gift preferences', 'Up to 30 photos', 'Two revisions'],
   },
   luxury: {
     line: 'A highly personalized digital wedding experience.',
@@ -24,11 +24,13 @@ const INCLUDES = {
 // true = included, false = not included, text = how much
 const COMPARE = [
   ['Formal invitation in your design', true, true, true],
+  ['Online RSVP and guest list', true, true, true],
   ['Countdown, love story, venues and maps', true, true, true],
   ['Photos', 'Up to 10', 'Up to 30', 'Agreed storage'],
   ['Revisions', '1', '2', '3'],
   ['12 months of hosting', true, true, true],
-  ['Online RSVP with notifications', false, true, true],
+  ['RSVP notifications', false, true, true],
+  ['Guest notes, search and spreadsheet', false, true, true],
   ['Entourage, schedule and dress code', false, true, true],
   ['Gift preferences', false, true, true],
   ['Preview card when the link is shared', false, true, true],
@@ -40,7 +42,7 @@ const COMPARE = [
 
 const FEATURES = [
   ['invitation', 'Your invitation', 'Your names, your families, the date and the place, with the reply one tap away.', 'rafael-and-ines', 'The invitation of a sample site, a portrait beside the wording in cream on deep red, with buttons to accept or decline'],
-  ['rsvp', 'Online RSVP', 'Guests accept or decline on the invitation. Signature and Luxury.', 'gabriel-and-hana', 'The RSVP form of a sample site, asking for a name, a reply, seats and a note'],
+  ['rsvp', 'Online RSVP', 'Guests accept or decline on the invitation. In every package.', 'gabriel-and-hana', 'The RSVP form of a sample site, asking for a name, a reply, seats and a note'],
   ['story', 'Your love story', 'How you met, the years between, and the question.', 'theo-and-lia', 'The story section of a sample site, with a four-step timeline beside a lagoon photograph'],
   ['details', 'Wedding details', 'Date, times and both venues on one screen.', 'paolo-and-regina', 'The details section of a sample site, ceremony and reception either side of a garden table'],
   ['gallery', 'Photo gallery', 'Your photographs, large, in the order you choose.', 'rafael-and-ines', 'The gallery of a sample site, with a couple running through a sugarcane field'],
@@ -69,11 +71,11 @@ const ADDONS = [
 ];
 
 const FAQ = [
-  ['What is an invitation website?', 'Your wedding invitation as a link. Guests open it on their phones, read the invitation, find the venues and, with Signature and Luxury, accept or decline right there. Your love story and photographs are in it too.'],
+  ['What is an invitation website?', 'Your wedding invitation as a link. Guests open it on their phones, read the invitation, find the venues and accept or decline right there. Your love story and photographs are in it too.'],
   ['How long does it take?', '3 to 7 business days after we have your complete answers, your photographs and your first payment. Rush delivery takes 48 hours and depends on availability.'],
   ['How do I pay?', 'Half to begin and half before your website is published. You can also pay in full at the start.'],
   ['How much can I customize?', 'You choose a design direction, then we set it in your colors with your own words and photographs. Luxury goes furthest, with your own monogram and animations.'],
-  ['How does the RSVP work?', 'Guests enter their name, whether they are coming and how many seats they need. Luxury adds personal guest codes and meal choices.'],
+  ['How does the RSVP work?', 'Guests enter their name, whether they are coming and how many seats they need, and you see every reply in your guest list. Signature adds notes from guests and a spreadsheet of replies. Luxury adds personal guest codes and meal choices.'],
   ['How many photographs can I use?', 'Up to 10 with Essential and up to 30 with Signature. Luxury has a larger gallery within a storage limit we agree together. You can add 20 more for ₱300.'],
   ['How long does the website stay online?', 'Hosting is included for 12 months. After that you can renew for ₱499 a year.'],
   ['Can we have our own web address?', 'Yes. Setup is ₱500, and the domain itself is paid for separately. Without one, your website sits at our address with your names at the end.'],
@@ -165,13 +167,13 @@ export function renderHome({ couples, SITE_URL }) {
 
 <div id="samples" class="samples">
   <div class="container samples__head"><h2>Twelve sample invitations, four for every package</h2>
-  <p>Open any of them and read the invitation. In Signature and Luxury, accept or decline as a guest, then see your reply in the couple’s guest list. The couples are invented and the photographs were made with AI, so no real wedding is on show.</p></div>
+  <p>Open any of them and read the invitation. Accept or decline as a guest, then see your reply in the couple’s guest list. The couples are invented and the photographs were made with AI, so no real wedding is on show.</p></div>
   ${['essential', 'signature', 'luxury'].map(band).join('\n  ')}
 </div>
 
 <section class="compare" id="packages"><div class="container">
   <h2>Compare the packages</h2>
-  <p class="compare__sub">Prices are in Philippine pesos. Signature is the one we recommend for most weddings, because guests can answer the invitation.</p>
+  <p class="compare__sub">Prices are in Philippine pesos. Signature is the one we recommend for most weddings, because it adds the schedule, dress code, entourage and gifts your guests will ask about.</p>
   <table><thead><tr><th scope="col"><span class="visually-hidden">What you get</span></th>${['essential', 'signature', 'luxury'].map((p) => `<th scope="col"${p === 'signature' ? ' class="rec"' : ''}><span class="th__n">${PACKAGES[p].name}</span><span class="th__p">₱${PACKAGES[p].price}</span>${p === 'signature' ? '<span class="th__r">Recommended</span>' : ''}</th>`).join('')}</tr></thead>
   <tbody>${COMPARE.map(([t, a, b, c]) => `<tr><th scope="row">${t}</th><td>${cell(a)}</td><td class="rec">${cell(b)}</td><td>${cell(c)}</td></tr>`).join('')}</tbody></table>
 </div></section>

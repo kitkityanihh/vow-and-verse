@@ -154,6 +154,7 @@ if (reply) {
   const out = $('[data-out]', reply);
   const done = $('.done');
   const meals = $('.meals');
+  const note = $('#note');
   let guest = null;
   let editing = null;
 
@@ -181,7 +182,7 @@ if (reply) {
     reply.going.value = r.going ? 'yes' : 'no';
     count.value = Math.max(1, r.count);
     drawMeals(r.meals);
-    $('#note').value = r.note || '';
+    if (note) note.value = r.note || '';
     sync();
   };
   const thank = (r, focus) => {
@@ -210,7 +211,7 @@ if (reply) {
     reply.hidden = false; done.hidden = true;
     seats(g.seats, g.seats);
     const before = VV.replies().find((x) => x.code === g.code);
-    if (before) { fill(before); thank(before); } else { editing = null; name.value = g.name; $('#note').value = ''; drawMeals(); }
+    if (before) { fill(before); thank(before); } else { editing = null; name.value = g.name; if (note) note.value = ''; drawMeals(); }
     return true;
   };
 
@@ -248,7 +249,7 @@ if (reply) {
     const going = reply.going.value === 'yes';
     const r = {
       id: editing || VV.newId(), name: name.value.trim(), going, count: going ? +count.value : 0,
-      meals: going && meals ? $$('select', meals).map((s) => s.value) : [], note: $('#note').value.trim(),
+      meals: going && meals ? $$('select', meals).map((s) => s.value) : [], note: note ? note.value.trim() : '',
       code: guest?.code || '', at: new Date().toISOString(),
     };
     if (!VV.saveReply(r)) { out.textContent = 'This browser is blocking storage, so the reply was not saved. Turn off private browsing and try again.'; return; }

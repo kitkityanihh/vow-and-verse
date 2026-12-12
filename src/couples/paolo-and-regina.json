@@ -23,6 +23,7 @@
     "bodySize": "1.1875rem"
   },
   "invitation": {"hosts":["Federico and Consuelo Mendoza","Alfredo and Remedios Villanueva"],"ask":"request the honor of your presence at the marriage of their children"},
+  "rsvp": {"by":"January 20, 2027","max":4,"examples":["Dolores Mendoza","Anton Villanueva","Grace Tolentino","Miko Mendoza","Tessa Aguilar"]},
   "intro": "We are getting married in the old walled city, under the trees where we first talked until the guards asked us to leave.",
   "story": [
     {
