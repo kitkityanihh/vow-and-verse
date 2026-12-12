@@ -17,7 +17,7 @@ const INCLUDES = {
   },
   luxury: {
     line: 'A highly personalized digital wedding experience.',
-    list: ['Everything in Signature', 'Your own monogram and opening animation', 'Guest codes and meal choices', 'Save-the-date and wedding FAQ', 'Larger gallery', 'Three revisions and priority support'],
+    list: ['Everything in Signature', 'Your own monogram and doors that slide open', 'Guest codes and meal choices', 'Save-the-date and wedding FAQ', 'Larger gallery', 'Three revisions and priority support'],
   },
 };
 

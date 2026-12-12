@@ -1,7 +1,11 @@
 // Renders one couple's website from its JSON file.
 // The package decides which sections exist; the style and theme decide how they look.
 
+import fs from 'node:fs';
 import { config, renderGuests } from './guests.mjs';
+
+// Where the doors sit in each photograph: left, top, right, bottom and the seam, in percent
+const DOORS = JSON.parse(fs.readFileSync(new URL('./doors.json', import.meta.url), 'utf8'));
 
 export const PACKAGES = {
   essential: { name: 'Essential', price: '1,499' },
@@ -97,6 +101,10 @@ export function renderCouple(c, photos, siteUrl, next) {
     return `<img src="${base}/${n}.webp" srcset="${base}/${n}-sm.webp ${m.sm}w, ${base}/${n}.webp ${m.w}w" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(ALT[n] || plain)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
   };
   const map = (v) => `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(v.q)}`;
+  const spots = (v, k) => ['l', 't', 'r', 'b', 'c'].map((x, i) => `--${k}${x}:${v[i]}`).join(';');
+  const shut = (hide) => `<div class="door__card"${hide ? ' aria-hidden="true"' : ''}><p class="names"><span>${c.a}</span> <span class="amp">&amp;</span> <span>${c.b}</span></p><p>${d.long}</p></div>`;
+  const photo = `../assets/doors/${c.opening}`;
+  const door = lux ? `<div class="door" role="dialog" aria-modal="true" aria-label="Invitation" data-wide="${photo}.webp" data-tall="${photo}-tall.webp" style="--wide:url(${photo}.webp);--tall:url(${photo}-tall.webp);${spots(DOORS[c.opening].wide, 'w')};${spots(DOORS[c.opening].tall, 't')};--n:${2 * Math.max(c.a.length, c.b.length) + 2};--petal:${c.petal || 'var(--color-accent)'}"><div class="door__scene"><div class="door__light"></div><div class="door__leaf door__leaf--l">${shut()}</div><div class="door__leaf door__leaf--r">${shut(true)}</div><div class="door__wall"></div></div><div class="petals"></div><div class="door__ui"><p class="door__for">You are invited</p><div class="slide"><span>Slide to open</span><button type="button" aria-label="Open the doors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div></div></div>` : '';
   const mono = `<span class="mono" aria-hidden="true"><span>${c.a[0]}</span><i></i><span>${c.b[0]}</span></span>`;
 
   const links = [['story', 'Our story'], ['details', 'Details'], sig && ['schedule', 'Schedule'], ['gallery', 'Gallery'], lux && ['faq', 'Questions']].filter(Boolean);
@@ -179,7 +187,7 @@ export function renderCouple(c, photos, siteUrl, next) {
 <meta property="og:image" content="${siteUrl}/assets/photos/${c.slug}/${c.band}.webp">
 <meta property="og:type" content="website">
 ${themeHead(c, '..')}
-<script>document.documentElement.classList.add('js');if(/[?&]shot/.test(location.search))document.documentElement.classList.add('shot');</script>
+<script>document.documentElement.classList.add('js');if(/[?&]shot/.test(location.search))document.documentElement.classList.add('shot');${lux ? `else if(!location.hash)document.documentElement.classList.add('cover'),setTimeout(function(){document.documentElement.classList.remove('cover')},5000);` : ''}</script>${lux ? `\n<link rel="preload" as="image" href="../assets/doors/${c.opening}.webp" media="(orientation: landscape)"><link rel="preload" as="image" href="../assets/doors/${c.opening}-tall.webp" media="(orientation: portrait)">` : ''}
 </head>
 <body class="s-${c.style} p-${c.pkg} c-${c.slug}">
 <a class="skip" href="#main">Skip to content</a>
@@ -188,7 +196,7 @@ ${themeHead(c, '..')}
   <nav aria-label="Main">${links.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}</nav>
   ${sig ? '<a class="btn btn--s" href="#rsvp">RSVP</a>' : '<a class="btn btn--s" href="#details">Get directions</a>'}
   <details class="menu"><summary>Menu</summary><nav aria-label="Phone menu">${links.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}${sig ? '<a href="#rsvp">RSVP</a>' : ''}</nav></details></header>
-${lux ? `<template id="opening"><div class="open open--${c.opening}" role="dialog" aria-modal="true" aria-label="Invitation"><div class="open__p open__p1"></div><div class="open__p open__p2"></div><div class="open__c">${mono}<p class="names">${c.a} <span class="amp">&amp;</span> ${c.b}</p><button class="btn" type="button">Open the invitation</button></div></div></template>` : ''}
+${lux ? `<template id="opening">${door}</template>` : ''}
 <main id="main">
 ${[hero, welcome, story, band, details, save, schedule, entourage, dress, gal, faq, rsvp].filter(Boolean).join('\n')}
 </main>

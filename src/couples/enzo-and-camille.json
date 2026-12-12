@@ -6,7 +6,8 @@
   "pkg": "luxury",
   "style": "floral",
   "hero": "dusk",
-  "opening": "iris",
+  "petal": "#F0526A",
+  "opening": "garden",
   "date": "2027-07-03T18:00",
   "place": "Los Baños, Laguna",
   "theme": {

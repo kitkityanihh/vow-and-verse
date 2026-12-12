@@ -6,7 +6,8 @@
   "pkg": "luxury",
   "style": "classic",
   "hero": "ballroom",
-  "opening": "doors",
+  "petal": "#E9D9A8",
+  "opening": "ballroom",
   "date": "2027-09-11T14:00",
   "place": "Cebu City",
   "theme": {

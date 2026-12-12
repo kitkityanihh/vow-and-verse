@@ -15,25 +15,96 @@ $$('[data-count]').forEach((el) => {
   setInterval(tick, 1000);
 });
 
-// Opening screen (Luxury)
+// The door (Luxury). Slide the handle, or drag the doors anywhere, and they swing open with your finger.
 const tpl = $('#opening');
-if (tpl && !shot && !location.hash && !location.search.includes('guest=')) {
-  const open = tpl.content.firstElementChild.cloneNode(true);
-  document.body.append(open);
-  document.body.classList.add('locked');
-  const rest = $$('body > :not(.open):not(script):not(template)');
-  rest.forEach((e) => (e.inert = true));
-  const btn = $('button', open);
-  btn.focus({ preventScroll: true });
-  const go = () => {
-    rest.forEach((e) => (e.inert = false));
-    document.body.classList.remove('locked');
-    open.classList.add('is-open');
-    setTimeout(() => open.remove(), calm ? 0 : 1500);
+const uncover = () => document.documentElement.classList.remove('cover');
+if (tpl && !shot && !location.hash) {
+  const door = tpl.content.firstElementChild.cloneNode(true);
+  const knob = $('button', door);
+  const rest = $$('body > :not(script):not(template)');
+  const html = document.documentElement;
+
+  // A personal link greets its guest at the door
+  const asked = new URLSearchParams(location.search).get('guest')?.trim().toUpperCase();
+  const invited = asked && typeof VV !== 'undefined' && VV.guests().find((g) => g.code === asked);
+  if (invited) $('.door__for', door).textContent = `For ${invited.name}`;
+
+  if (!calm) {
+    $('.petals', door).append(...Array.from({ length: 16 }, (_, i) => {
+      const p = document.createElement('i');
+      const v = { x: (i * 37) % 100, s: `${10 + (i * 7) % 11}px`, m: 35 + (i * 23) % 60, d: `${8 + (i * 5) % 7}s`, w: `${-((i * 13) % 14)}s` };
+      for (const k in v) p.style.setProperty(`--${k}`, v[k]);
+      return p;
+    }));
+  }
+
+  let p = 0, frame = 0, held = null, done = false, moved = false;
+  const set = (v) => { p = v; door.style.setProperty('--p', v); };
+  const glide = (to, ms, put, from, then) => {
+    cancelAnimationFrame(frame);
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / ms));
+      put(from + (to - from) * (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2));
+      if (t < 1) frame = requestAnimationFrame(step); else then?.();
+    };
+    frame = requestAnimationFrame(step);
   };
-  btn.addEventListener('click', go);
-  open.addEventListener('keydown', (e) => e.key === 'Escape' && go());
-}
+  const leave = () => { door.remove(); document.body.classList.remove('locked'); };
+  const enterSite = () => {
+    if (done) return;
+    done = true;
+    rest.forEach((e) => (e.inert = false));
+    door.classList.add('is-open');
+    if (calm) return leave();
+    glide(1, 500 + 900 * (1 - p), set, p, () => glide(1, 900, (z) => door.style.setProperty('--z', z), 0, leave));
+  };
+  const back = () => glide(0, 450, set, p);
+
+  door.addEventListener('pointerdown', (e) => {
+    if (done || held || e.button) return;
+    cancelAnimationFrame(frame);
+    const onKnob = knob.contains(e.target);
+    held = { id: e.pointerId, x: e.clientX, from: p, onKnob, span: onKnob ? knob.parentElement.clientWidth - 64 : Math.min(innerWidth * 0.55, 340) };
+    moved = false;
+    door.setPointerCapture(e.pointerId);
+    door.classList.add('is-held');
+  });
+  door.addEventListener('pointermove', (e) => {
+    if (!held || e.pointerId !== held.id) return;
+    const dx = e.clientX - held.x;
+    if (Math.abs(dx) > 6) moved = true;
+    set(Math.min(1, Math.max(0, held.from + (held.onKnob ? dx : Math.abs(dx)) / held.span)));
+  });
+  const drop = (e) => {
+    if (!held || e.pointerId !== held.id) return;
+    const { onKnob } = held;
+    held = null;
+    door.classList.remove('is-held');
+    if (e.type === 'pointercancel') return back();
+    if (!moved && onKnob) return enterSite();
+    if (moved && p > 0.4) return enterSite();
+    // A tap on the doors gives them a small push, to show that they move
+    if (!moved && !calm) return glide(0.14, 220, set, p, back);
+    back();
+  };
+  door.addEventListener('pointerup', drop);
+  door.addEventListener('pointercancel', drop);
+  knob.addEventListener('click', (e) => { if (!e.detail) enterSite(); });
+  door.addEventListener('keydown', (e) => e.key === 'Escape' && enterSite());
+
+  const show = () => {
+    document.body.append(door);
+    document.body.classList.add('locked');
+    rest.forEach((e) => (e.inert = true));
+    knob.focus({ preventScroll: true });
+    html.classList.remove('cover');
+  };
+  // Wait for the photograph, but never longer than three seconds
+  const photo = new Image();
+  photo.src = matchMedia('(orientation: portrait)').matches ? door.dataset.tall : door.dataset.wide;
+  Promise.race([photo.decode().catch(() => {}), new Promise((r) => setTimeout(r, 3000))]).then(show);
+} else uncover();
 
 // Gallery lightbox, with arrows, arrow keys and swipe
 const lb = $('.lb');

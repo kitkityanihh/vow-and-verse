@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&amp;family=Mulish:wght@400;600&amp;display=swap">
 <link rel="stylesheet" href="../assets/couple.css">
 <style>:root{--color-paper:#FAF8F1;--color-paper-2:#ECEBDD;--color-ink:#12352A;--color-ink-2:#47604F;--color-accent:#12473A;--color-accent-ink:#FAF8F1;--color-rule:#C2A768;--color-field:#0E3328;--color-field-ink:#F3E9CE;--font-display:"Forum",Georgia, serif;--font-body:"Mulish",ui-sans-serif, system-ui, sans-serif;--font-names:var(--font-display);--body-size:1.0625rem;--sw-1:#12473A;--sw-2:#D9C69A;--sw-3:#F6F1E3;--sw-4:#1C1F1D}</style>
-<script>document.documentElement.classList.add('js');if(/[?&]shot/.test(location.search))document.documentElement.classList.add('shot');</script>
+<script>document.documentElement.classList.add('js');if(/[?&]shot/.test(location.search))document.documentElement.classList.add('shot');else if(!location.hash)document.documentElement.classList.add('cover'),setTimeout(function(){document.documentElement.classList.remove('cover')},5000);</script>
+<link rel="preload" as="image" href="../assets/doors/ballroom.webp" media="(orientation: landscape)"><link rel="preload" as="image" href="../assets/doors/ballroom-tall.webp" media="(orientation: portrait)">
 </head>
 <body class="s-classic p-luxury c-miguel-and-amara">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +26,7 @@
   <nav aria-label="Main"><a href="#story">Our story</a><a href="#details">Details</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#faq">Questions</a></nav>
   <a class="btn btn--s" href="#rsvp">RSVP</a>
   <details class="menu"><summary>Menu</summary><nav aria-label="Phone menu"><a href="#story">Our story</a><a href="#details">Details</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#faq">Questions</a><a href="#rsvp">RSVP</a></nav></details></header>
-<template id="opening"><div class="open open--doors" role="dialog" aria-modal="true" aria-label="Invitation"><div class="open__p open__p1"></div><div class="open__p open__p2"></div><div class="open__c"><span class="mono" aria-hidden="true"><span>M</span><i></i><span>A</span></span><p class="names">Miguel <span class="amp">&amp;</span> Amara</p><button class="btn" type="button">Open the invitation</button></div></div></template>
+<template id="opening"><div class="door" role="dialog" aria-modal="true" aria-label="Invitation" data-wide="../assets/doors/ballroom.webp" data-tall="../assets/doors/ballroom-tall.webp" style="--wide:url(../assets/doors/ballroom.webp);--tall:url(../assets/doors/ballroom-tall.webp);--wl:33.4;--wt:28.3;--wr:66.8;--wb:91.4;--wc:50.05;--tl:18.3;--tt:23.2;--tr:82;--tb:84.8;--tc:50.2;--n:14;--petal:#E9D9A8"><div class="door__scene"><div class="door__light"></div><div class="door__leaf door__leaf--l"><div class="door__card"><p class="names"><span>Miguel</span> <span class="amp">&amp;</span> <span>Amara</span></p><p>September 11, 2027</p></div></div><div class="door__leaf door__leaf--r"><div class="door__card" aria-hidden="true"><p class="names"><span>Miguel</span> <span class="amp">&amp;</span> <span>Amara</span></p><p>September 11, 2027</p></div></div><div class="door__wall"></div></div><div class="petals"></div><div class="door__ui"><p class="door__for">You are invited</p><div class="slide"><span>Slide to open</span><button type="button" aria-label="Open the doors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div></div></div></template>
 <main id="main">
 <section class="hero hero--ballroom" id="top">
     

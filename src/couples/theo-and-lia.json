@@ -6,7 +6,8 @@
   "pkg": "luxury",
   "style": "minimal",
   "hero": "quiet",
-  "opening": "fade",
+  "petal": "#CFE3DF",
+  "opening": "island",
   "date": "2027-03-06T07:30",
   "place": "El Nido, Palawan",
   "theme": {

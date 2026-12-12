@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600&amp;family=Spectral:wght@300;400;500&amp;display=swap">
 <link rel="stylesheet" href="../assets/couple.css">
 <style>:root{--color-paper:#EAEDEA;--color-paper-2:#D6DCD8;--color-ink:#19211F;--color-ink-2:#4A5652;--color-accent:#2F4A43;--color-accent-ink:#EFF3F0;--color-rule:#B3BDB8;--color-field:#151C1A;--color-field-ink:#DFE6E2;--font-display:"Antonio",ui-sans-serif, system-ui, sans-serif;--font-body:"Spectral",Georgia, serif;--font-names:var(--font-display);--body-size:1.125rem;--sw-1:#4B5855;--sw-2:#5F6F53;--sw-3:#C8CBC3;--sw-4:#191C1B}</style>
-<script>document.documentElement.classList.add('js');if(/[?&]shot/.test(location.search))document.documentElement.classList.add('shot');</script>
+<script>document.documentElement.classList.add('js');if(/[?&]shot/.test(location.search))document.documentElement.classList.add('shot');else if(!location.hash)document.documentElement.classList.add('cover'),setTimeout(function(){document.documentElement.classList.remove('cover')},5000);</script>
+<link rel="preload" as="image" href="../assets/doors/stone.webp" media="(orientation: landscape)"><link rel="preload" as="image" href="../assets/doors/stone-tall.webp" media="(orientation: portrait)">
 </head>
 <body class="s-editorial p-luxury c-sebastian-and-noelle">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +26,7 @@
   <nav aria-label="Main"><a href="#story">Our story</a><a href="#details">Details</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#faq">Questions</a></nav>
   <a class="btn btn--s" href="#rsvp">RSVP</a>
   <details class="menu"><summary>Menu</summary><nav aria-label="Phone menu"><a href="#story">Our story</a><a href="#details">Details</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#faq">Questions</a><a href="#rsvp">RSVP</a></nav></details></header>
-<template id="opening"><div class="open open--bars" role="dialog" aria-modal="true" aria-label="Invitation"><div class="open__p open__p1"></div><div class="open__p open__p2"></div><div class="open__c"><span class="mono" aria-hidden="true"><span>S</span><i></i><span>N</span></span><p class="names">Sebastian <span class="amp">&amp;</span> Noelle</p><button class="btn" type="button">Open the invitation</button></div></div></template>
+<template id="opening"><div class="door" role="dialog" aria-modal="true" aria-label="Invitation" data-wide="../assets/doors/stone.webp" data-tall="../assets/doors/stone-tall.webp" style="--wide:url(../assets/doors/stone.webp);--tall:url(../assets/doors/stone-tall.webp);--wl:32.5;--wt:20.8;--wr:67.4;--wb:87.5;--wc:49.9;--tl:18.3;--tt:31.5;--tr:82;--tb:73.4;--tc:49.9;--n:20;--petal:#B9C7C0"><div class="door__scene"><div class="door__light"></div><div class="door__leaf door__leaf--l"><div class="door__card"><p class="names"><span>Sebastian</span> <span class="amp">&amp;</span> <span>Noelle</span></p><p>January 8, 2028</p></div></div><div class="door__leaf door__leaf--r"><div class="door__card" aria-hidden="true"><p class="names"><span>Sebastian</span> <span class="amp">&amp;</span> <span>Noelle</span></p><p>January 8, 2028</p></div></div><div class="door__wall"></div></div><div class="petals"></div><div class="door__ui"><p class="door__for">You are invited</p><div class="slide"><span>Slide to open</span><button type="button" aria-label="Open the doors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div></div></div></template>
 <main id="main">
 <section class="hero hero--film" id="top">
     

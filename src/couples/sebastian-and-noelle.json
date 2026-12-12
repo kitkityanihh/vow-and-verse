@@ -6,7 +6,8 @@
   "pkg": "luxury",
   "style": "editorial",
   "hero": "film",
-  "opening": "bars",
+  "petal": "#B9C7C0",
+  "opening": "stone",
   "date": "2028-01-08T15:00",
   "place": "Basco, Batanes",
   "theme": {
