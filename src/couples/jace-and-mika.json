@@ -1,0 +1,158 @@
+{
+  "slug": "jace-and-mika",
+  "a": "Jace",
+  "b": "Mika",
+  "last": "Navarro and Cho",
+  "pkg": "signature",
+  "style": "minimal",
+  "hero": "horizon",
+  "date": "2027-06-05T16:00",
+  "place": "General Luna, Siargao",
+  "theme": {
+    "paper": "#FCFDFC",
+    "paper2": "#E2F0F1",
+    "ink": "#0E2E39",
+    "ink2": "#426069",
+    "accent": "#0A6475",
+    "accentInk": "#F7FDFD",
+    "rule": "#BED6D9",
+    "field": "#0A6475",
+    "fieldInk": "#F0FAFA",
+    "display": "Bricolage Grotesque",
+    "body": "Bricolage Grotesque",
+    "bodySize": "1.0625rem"
+  },
+  "intro": "Leave the shoes. Bring a towel.",
+  "story": [
+    {
+      "t": "Day one",
+      "x": "Mika booked a three-day surf lesson. Jace was the instructor and she fell off forty-one times. He counted."
+    },
+    {
+      "t": "Day four",
+      "x": "She moved her flight. Then she moved it again."
+    },
+    {
+      "t": "Day 1,204",
+      "x": "He proposed past the break, sitting on the boards. The ring was on a shoelace so it would not sink."
+    }
+  ],
+  "ceremony": {
+    "time": "4:00 pm",
+    "venue": "The sandbar at low tide",
+    "address": "General Luna, Siargao Island",
+    "q": "General Luna Siargao"
+  },
+  "reception": {
+    "time": "5:45 pm",
+    "venue": "The palm grove",
+    "address": "200 m along the beach",
+    "q": "General Luna Siargao"
+  },
+  "gallery": [
+    "boards",
+    "aerial",
+    "close",
+    "hero",
+    "table"
+  ],
+  "details": "table",
+  "storyImg": "boards",
+  "band": "aerial",
+  "welcome": "Most of you are flying in, so we kept the whole day to one beach. Nothing is more than five minutes’ walk.",
+  "schedule": [
+    [
+      "3:30 pm",
+      "Boat drop-off",
+      "Main jetty"
+    ],
+    [
+      "4:00 pm",
+      "Ceremony",
+      "The sandbar"
+    ],
+    [
+      "4:40 pm",
+      "Sunset swim",
+      "Optional, encouraged"
+    ],
+    [
+      "5:45 pm",
+      "Grill opens",
+      "Palm grove"
+    ],
+    [
+      "7:30 pm",
+      "Dancing",
+      "On the sand"
+    ],
+    [
+      "11:00 pm",
+      "Last van",
+      "Back to General Luna"
+    ]
+  ],
+  "entourage": [
+    [
+      "Best man",
+      [
+        "Dodong Navarro"
+      ]
+    ],
+    [
+      "Maid of honor",
+      [
+        "Hana Cho"
+      ]
+    ],
+    [
+      "The crew",
+      [
+        "Kiko Alvarez",
+        "Luz Tan",
+        "Marga Sy",
+        "Enzo Uy"
+      ]
+    ],
+    [
+      "Sponsors",
+      [
+        "Rey and Anita Navarro",
+        "Daniel and Susan Cho"
+      ]
+    ]
+  ],
+  "dress": {
+    "x": "Linen, cotton, anything that can get wet. Barefoot for the ceremony. No heels, the sand always wins.",
+    "colors": [
+      [
+        "Sand",
+        "#E9DCC3"
+      ],
+      [
+        "Shell",
+        "#F7F1EA"
+      ],
+      [
+        "Lagoon",
+        "#7FC3C8"
+      ],
+      [
+        "Deep water",
+        "#0A6475"
+      ]
+    ]
+  },
+  "registry": {
+    "x": "Your flight is the gift. If you insist, help us keep the kids’ surf school running.",
+    "items": [
+      "One week of free lessons",
+      "A beginner’s board",
+      "Wax, lots of wax"
+    ]
+  },
+  "rsvp": {
+    "by": "May 1, 2027",
+    "max": 2
+  }
+}

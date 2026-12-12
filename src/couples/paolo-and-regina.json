@@ -1,0 +1,61 @@
+{
+  "slug": "paolo-and-regina",
+  "a": "Paolo",
+  "b": "Regina",
+  "last": "Mendoza and Villanueva",
+  "pkg": "essential",
+  "style": "classic",
+  "hero": "arch",
+  "date": "2027-02-20T15:00",
+  "place": "Intramuros, Manila",
+  "theme": {
+    "paper": "#FBFAF5",
+    "paper2": "#ECEFE3",
+    "ink": "#22301F",
+    "ink2": "#4C5A47",
+    "accent": "#3A5533",
+    "accentInk": "#FBFAF5",
+    "rule": "#C5CCB8",
+    "field": "#26371F",
+    "fieldInk": "#F2F3E9",
+    "display": "Marcellus",
+    "body": "EB Garamond",
+    "bodySize": "1.1875rem"
+  },
+  "intro": "We are getting married in the old walled city, under the trees where we first talked until the guards asked us to leave.",
+  "story": [
+    {
+      "t": "A walking tour, 2019",
+      "x": "Regina signed up for a heritage walk and Paolo was the guide with too many facts about adobe. She asked him one question at every stop."
+    },
+    {
+      "t": "Sundays after that",
+      "x": "Coffee in Binondo, then the long way home. He still explains the buildings. She still asks."
+    },
+    {
+      "t": "The question, 2026",
+      "x": "He went back to the last stop of the tour and asked her one instead."
+    }
+  ],
+  "ceremony": {
+    "time": "3:00 in the afternoon",
+    "venue": "The courtyard chapel",
+    "address": "General Luna Street, Intramuros, Manila",
+    "q": "Intramuros Manila"
+  },
+  "reception": {
+    "time": "5:30 in the evening",
+    "venue": "The stone garden",
+    "address": "Intramuros, Manila",
+    "q": "Intramuros Manila"
+  },
+  "gallery": [
+    "hero",
+    "close",
+    "wide",
+    "table"
+  ],
+  "details": "table",
+  "storyImg": "close",
+  "band": "wide"
+}

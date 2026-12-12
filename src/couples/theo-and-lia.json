@@ -1,0 +1,197 @@
+{
+  "slug": "theo-and-lia",
+  "a": "Theo",
+  "b": "Lia",
+  "last": "Valdez and Ong",
+  "pkg": "luxury",
+  "style": "minimal",
+  "hero": "quiet",
+  "opening": "fade",
+  "date": "2027-03-06T07:30",
+  "place": "El Nido, Palawan",
+  "theme": {
+    "paper": "#F3F5F3",
+    "paper2": "#DCE4E2",
+    "ink": "#1C2A2B",
+    "ink2": "#4B5D5E",
+    "accent": "#1F5357",
+    "accentInk": "#F3F8F7",
+    "rule": "#B8C5C3",
+    "field": "#1F3B3D",
+    "fieldInk": "#E6EFED",
+    "display": "Tenor Sans",
+    "body": "Hanken Grotesk",
+    "bodySize": "1.0625rem"
+  },
+  "intro": "A small wedding, early, before the boats wake up.",
+  "story": [
+    {
+      "t": "Drawn",
+      "x": "Lia designs houses. Theo builds them. He called to say one of her walls was in the wrong place.",
+      "y": "2018"
+    },
+    {
+      "t": "Moved",
+      "x": "It was not. He moved it anyway, and then moved it back.",
+      "y": "2019"
+    },
+    {
+      "t": "Built",
+      "x": "Their own house has nine windows and no curtains. It took four years of weekends.",
+      "y": "2025"
+    },
+    {
+      "t": "Asked",
+      "x": "The plans for one room had a door that led nowhere. He had written the question on it.",
+      "y": "2026"
+    }
+  ],
+  "ceremony": {
+    "time": "7:30 am",
+    "venue": "The inner cove",
+    "address": "Bacuit Bay, El Nido, Palawan",
+    "q": "Bacuit Bay El Nido Palawan"
+  },
+  "reception": {
+    "time": "9:00 am",
+    "venue": "Breakfast on the sandbar",
+    "address": "Ten minutes by bangka",
+    "q": "El Nido Palawan"
+  },
+  "gallery": [
+    "boat",
+    "water",
+    "close",
+    "venue",
+    "rings",
+    "hero"
+  ],
+  "details": "venue",
+  "storyImg": "water",
+  "band": "boat",
+  "welcome": "There will be thirty of us. No stage, no program, no microphones. Just the water, breakfast, and you.",
+  "schedule": [
+    [
+      "6:15 am",
+      "Boats leave",
+      "Corong-Corong pier"
+    ],
+    [
+      "7:00 am",
+      "Arrive at the cove",
+      "Coffee on the sand"
+    ],
+    [
+      "7:30 am",
+      "Ceremony",
+      "Facing east"
+    ],
+    [
+      "9:00 am",
+      "Breakfast",
+      "The sandbar"
+    ],
+    [
+      "11:00 am",
+      "Swim, sleep, read",
+      "Wherever you like"
+    ],
+    [
+      "6:00 pm",
+      "Supper",
+      "Back in town"
+    ]
+  ],
+  "entourage": [
+    [
+      "Witnesses",
+      [
+        "Marta Ong",
+        "Elias Valdez"
+      ]
+    ],
+    [
+      "Officiant",
+      [
+        "Pastor Jonah Reyes"
+      ]
+    ],
+    [
+      "Our people",
+      [
+        "Dana Koh",
+        "Rico Valdez",
+        "Aya Santos",
+        "Wim de Vries"
+      ]
+    ]
+  ],
+  "dress": {
+    "x": "White, stone, grey, sea green. Plain cloth, flat sandals. You will step out of a boat into ankle-deep water.",
+    "colors": [
+      [
+        "Limestone",
+        "#C9CCC6"
+      ],
+      [
+        "Salt",
+        "#F1F2EE"
+      ],
+      [
+        "Cove",
+        "#6E9FA0"
+      ],
+      [
+        "Deep",
+        "#1F5357"
+      ]
+    ]
+  },
+  "registry": {
+    "x": "We have enough things. If you would like, plant something with us.",
+    "items": [
+      "Ten mangrove seedlings",
+      "A day with the reef team",
+      "A tree for the house"
+    ]
+  },
+  "rsvp": {
+    "by": "January 31, 2027",
+    "max": 2
+  },
+  "meals": [
+    "Grilled fish and garlic rice",
+    "Eggs, greens and sourdough",
+    "Fruit, yogurt and granola"
+  ],
+  "guests": [
+    {
+      "code": "COVE",
+      "name": "Dana and guest",
+      "seats": 2
+    },
+    {
+      "code": "NINE",
+      "name": "Elias",
+      "seats": 1
+    }
+  ],
+  "faq": [
+    [
+      "How do I get there?",
+      "Fly to El Nido or Puerto Princesa. We have booked a van from Puerto Princesa on March 4 at 1:00 pm."
+    ],
+    [
+      "Where should I stay?",
+      "Corong-Corong, within walking distance of the pier. We are holding twelve rooms until January 31."
+    ],
+    [
+      "What if it rains?",
+      "Then it rains. There is a covered deck at the cove, and it passes quickly."
+    ],
+    [
+      "Can I take photos?",
+      "After the ceremony, as many as you like."
+    ]
+  ]
+}

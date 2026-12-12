@@ -1,0 +1,61 @@
+{
+  "slug": "marco-and-celine",
+  "a": "Marco",
+  "b": "Celine",
+  "last": "Aquino and Dizon",
+  "pkg": "essential",
+  "style": "editorial",
+  "hero": "full",
+  "date": "2027-11-20T16:00",
+  "place": "Tagaytay, Cavite",
+  "theme": {
+    "paper": "#1E1611",
+    "paper2": "#2C211A",
+    "ink": "#F3E9DC",
+    "ink2": "#C9B8A4",
+    "accent": "#DCC096",
+    "accentInk": "#1E1611",
+    "rule": "#4D3D31",
+    "field": "#DCC096",
+    "fieldInk": "#1E1611",
+    "display": "Newsreader",
+    "body": "Hanken Grotesk",
+    "bodySize": "1.0625rem"
+  },
+  "intro": "An evening above the lake, with the people we would call first.",
+  "story": [
+    {
+      "t": "The wrong bus",
+      "x": "Celine fell asleep on the way to Batangas and woke up at the ridge. Marco was the only other passenger who had missed his stop."
+    },
+    {
+      "t": "The long way down",
+      "x": "They waited three hours for the next ride and watched the fog come in. Neither of them called a car."
+    },
+    {
+      "t": "The same ridge",
+      "x": "Nine years later he bought two bus tickets. They got off at the wrong stop on purpose."
+    }
+  ],
+  "ceremony": {
+    "time": "Four o’clock",
+    "venue": "The ridge lawn",
+    "address": "Tagaytay, Cavite",
+    "q": "Tagaytay Cavite"
+  },
+  "reception": {
+    "time": "Six o’clock",
+    "venue": "The glass pavilion",
+    "address": "Tagaytay, Cavite",
+    "q": "Tagaytay Cavite"
+  },
+  "gallery": [
+    "walk",
+    "close",
+    "table",
+    "hero"
+  ],
+  "details": "table",
+  "storyImg": "walk",
+  "band": "close"
+}

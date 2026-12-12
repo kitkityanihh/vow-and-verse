@@ -1,0 +1,62 @@
+{
+  "slug": "luis-and-althea",
+  "a": "Luis",
+  "b": "Althea",
+  "last": "Santiago and Ramos",
+  "pkg": "essential",
+  "style": "floral",
+  "hero": "oval",
+  "flora": "blush",
+  "date": "2027-04-10T15:30",
+  "place": "Silang, Cavite",
+  "theme": {
+    "paper": "#FFF9F6",
+    "paper2": "#FBE6DC",
+    "ink": "#472E2A",
+    "ink2": "#73544D",
+    "accent": "#55693F",
+    "accentInk": "#FFF9F6",
+    "rule": "#EBCFC2",
+    "field": "#FBE6DC",
+    "fieldInk": "#472E2A",
+    "display": "Italiana",
+    "body": "Karla",
+    "bodySize": "1.0625rem"
+  },
+  "intro": "April is when the whole farm flowers at once. We would love you to see it with us.",
+  "story": [
+    {
+      "t": "She sold him flowers",
+      "x": "Luis came to the farm for one bouquet for his mother. He came back every Saturday for two months. His mother ran out of vases."
+    },
+    {
+      "t": "He learned their names",
+      "x": "Ranunculus, astilbe, sweet pea. He kept a list on his phone, and Althea found it."
+    },
+    {
+      "t": "He planted a row",
+      "x": "It took ninety days to bloom. When it did, the ring was tied to the first stem."
+    }
+  ],
+  "ceremony": {
+    "time": "3:30 in the afternoon",
+    "venue": "The ranunculus field",
+    "address": "Silang, Cavite",
+    "q": "Silang Cavite"
+  },
+  "reception": {
+    "time": "5:00 until late",
+    "venue": "The potting shed lawn",
+    "address": "Silang, Cavite",
+    "q": "Silang Cavite"
+  },
+  "gallery": [
+    "close",
+    "hero",
+    "table",
+    "wide"
+  ],
+  "details": "table",
+  "storyImg": "close",
+  "band": "wide"
+}

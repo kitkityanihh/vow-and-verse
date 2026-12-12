@@ -1,0 +1,225 @@
+{
+  "slug": "miguel-and-amara",
+  "a": "Miguel",
+  "b": "Amara",
+  "last": "Ybañez and Garcia",
+  "pkg": "luxury",
+  "style": "classic",
+  "hero": "ballroom",
+  "opening": "doors",
+  "date": "2027-09-11T14:00",
+  "place": "Cebu City",
+  "theme": {
+    "paper": "#FAF8F1",
+    "paper2": "#ECEBDD",
+    "ink": "#12352A",
+    "ink2": "#47604F",
+    "accent": "#12473A",
+    "accentInk": "#FAF8F1",
+    "rule": "#C2A768",
+    "field": "#0E3328",
+    "fieldInk": "#F3E9CE",
+    "display": "Forum",
+    "body": "Mulish",
+    "bodySize": "1.0625rem"
+  },
+  "intro": "The doors open at six. The orchestra has been told to play until we say stop.",
+  "story": [
+    {
+      "t": "The orchestra",
+      "x": "Amara played second violin. Miguel turned pages for the pianist and watched the wrong musician all night.",
+      "y": "2017"
+    },
+    {
+      "t": "The audition",
+      "x": "He learned one piece, badly, and played it under her window. A neighbor requested another. She did not.",
+      "y": "2018"
+    },
+    {
+      "t": "The distance",
+      "x": "Two years in Vienna, one in Cebu, and a standing call at ten every night, whoever’s night it was.",
+      "y": "2021"
+    },
+    {
+      "t": "The encore",
+      "x": "At her first concert back home the conductor handed the microphone to the page turner.",
+      "y": "2026"
+    }
+  ],
+  "ceremony": {
+    "time": "2:00 in the afternoon",
+    "venue": "Cebu Metropolitan Cathedral",
+    "address": "Legaspi Street, Cebu City",
+    "q": "Cebu Metropolitan Cathedral"
+  },
+  "reception": {
+    "time": "6:00 in the evening",
+    "venue": "The Emerald Ballroom",
+    "address": "Lahug, Cebu City",
+    "q": "Lahug Cebu City"
+  },
+  "gallery": [
+    "stairs",
+    "portrait",
+    "close",
+    "church",
+    "table",
+    "hero"
+  ],
+  "details": "church",
+  "storyImg": "portrait",
+  "band": "stairs",
+  "welcome": "Every person on our list is someone we would play for. We cannot wait to see you dressed up and on the floor.",
+  "schedule": [
+    [
+      "1:30 pm",
+      "Guests are seated",
+      "Cathedral, north doors"
+    ],
+    [
+      "2:00 pm",
+      "Wedding Mass",
+      "Cebu Metropolitan Cathedral"
+    ],
+    [
+      "3:30 pm",
+      "Coaches depart",
+      "Cathedral plaza"
+    ],
+    [
+      "6:00 pm",
+      "Doors open",
+      "Emerald Ballroom"
+    ],
+    [
+      "6:45 pm",
+      "Dinner, five courses",
+      "Seated"
+    ],
+    [
+      "8:30 pm",
+      "First dance",
+      "With the full orchestra"
+    ],
+    [
+      "11:30 pm",
+      "Midnight sikwate",
+      "Terrace"
+    ]
+  ],
+  "entourage": [
+    [
+      "Principal sponsors",
+      [
+        "Arturo and Belen Ybañez",
+        "Luis and Marites Garcia",
+        "Felix Cuenca",
+        "Teresita Lim"
+      ]
+    ],
+    [
+      "Best man",
+      [
+        "Javier Ybañez"
+      ]
+    ],
+    [
+      "Maid of honor",
+      [
+        "Nadine Garcia"
+      ]
+    ],
+    [
+      "Bridesmaids",
+      [
+        "Claire Uy",
+        "Monique Tan",
+        "Isay Cabrera",
+        "Rhea Dy"
+      ]
+    ],
+    [
+      "Groomsmen",
+      [
+        "Gab Velez",
+        "Martin Go",
+        "Ralph Chua",
+        "Jed Ramos"
+      ]
+    ],
+    [
+      "Bearers",
+      [
+        "Lucas, Tomas and Amelie"
+      ]
+    ]
+  ],
+  "dress": {
+    "x": "Black tie or formal Filipiniana. Long gowns for the ballroom; you will want shoes you can waltz in.",
+    "colors": [
+      [
+        "Emerald",
+        "#12473A"
+      ],
+      [
+        "Champagne",
+        "#D9C69A"
+      ],
+      [
+        "Ivory",
+        "#F6F1E3"
+      ],
+      [
+        "Black",
+        "#1C1F1D"
+      ]
+    ]
+  },
+  "registry": {
+    "x": "In place of gifts, we are funding seats at the youth orchestra for children who cannot afford lessons.",
+    "items": [
+      "One month of lessons",
+      "A student violin",
+      "A seat for a full season"
+    ]
+  },
+  "rsvp": {
+    "by": "August 1, 2027",
+    "max": 4
+  },
+  "meals": [
+    "Slow-roast beef",
+    "Lapu-lapu in brown butter",
+    "Mushroom and truffle rice"
+  ],
+  "guests": [
+    {
+      "code": "GARCIA4",
+      "name": "the Garcia family",
+      "seats": 4
+    },
+    {
+      "code": "VIOLIN",
+      "name": "the string section",
+      "seats": 2
+    }
+  ],
+  "faq": [
+    [
+      "Can I bring a plus-one?",
+      "Your invitation shows the seats we have saved for you. If something changes, message Nadine and we will do our best."
+    ],
+    [
+      "Is there parking?",
+      "Yes, at the ballroom. At the cathedral it is limited, so we suggest the coaches from Lahug at 1:00 pm."
+    ],
+    [
+      "Are children welcome?",
+      "At the Mass, of course. The ballroom is for ages twelve and up."
+    ],
+    [
+      "What time does it end?",
+      "The orchestra stops at midnight. The terrace does not."
+    ]
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "slug": "gabriel-and-hana",
+  "a": "Gabriel",
+  "b": "Hana",
+  "last": "Soriano and Delgado",
+  "pkg": "signature",
+  "style": "floral",
+  "hero": "bloom",
+  "flora": "lilac",
+  "date": "2027-12-11T14:00",
+  "place": "Baguio City, Benguet",
+  "theme": {
+    "paper": "#F8F6FD",
+    "paper2": "#E8E4F6",
+    "ink": "#2D2949",
+    "ink2": "#5A5480",
+    "accent": "#54478F",
+    "accentInk": "#F8F6FD",
+    "rule": "#CFC8E8",
+    "field": "#E8E4F6",
+    "fieldInk": "#2D2949",
+    "display": "Spectral",
+    "names": "Pinyon Script",
+    "body": "Spectral",
+    "bodySize": "1.125rem"
+  },
+  "intro": "Bring a coat. The fog comes in at four and we are hoping it will.",
+  "story": [
+    {
+      "t": "A borrowed umbrella",
+      "x": "It rained on Session Road, as it does. Hana lent a stranger her umbrella and he returned it with a letter folded inside."
+    },
+    {
+      "t": "Sixty-three letters",
+      "x": "He wrote from Manila every week until he found a job in the mountains. She kept them all in a biscuit tin."
+    },
+    {
+      "t": "The last one",
+      "x": "It had four words in it. She wrote back with one."
+    }
+  ],
+  "ceremony": {
+    "time": "2:00 in the afternoon",
+    "venue": "The hydrangea garden",
+    "address": "Camp John Hay, Baguio City",
+    "q": "Camp John Hay Baguio"
+  },
+  "reception": {
+    "time": "4:30 in the afternoon",
+    "venue": "The pine lodge",
+    "address": "Camp John Hay, Baguio City",
+    "q": "Camp John Hay Baguio"
+  },
+  "gallery": [
+    "pines",
+    "close",
+    "venue",
+    "bouquet",
+    "hero"
+  ],
+  "details": "venue",
+  "storyImg": "close",
+  "band": "pines",
+  "welcome": "We have read every one of those letters again this year. You are in most of them. Thank you for coming up the mountain.",
+  "schedule": [
+    [
+      "1:30 pm",
+      "Hot chocolate",
+      "Garden gate"
+    ],
+    [
+      "2:00 pm",
+      "Ceremony",
+      "Under the hydrangea arch"
+    ],
+    [
+      "3:00 pm",
+      "Photographs",
+      "Pine walk"
+    ],
+    [
+      "4:30 pm",
+      "Early dinner",
+      "The lodge"
+    ],
+    [
+      "6:00 pm",
+      "Letters read aloud",
+      "By the fire"
+    ],
+    [
+      "8:00 pm",
+      "Dancing",
+      "Until the band is tired"
+    ]
+  ],
+  "entourage": [
+    [
+      "Principal sponsors",
+      [
+        "Victor and Elena Soriano",
+        "Manuel and Grace Delgado"
+      ]
+    ],
+    [
+      "Best man",
+      [
+        "Joaquin Soriano"
+      ]
+    ],
+    [
+      "Maid of honor",
+      [
+        "Yuri Delgado"
+      ]
+    ],
+    [
+      "Bridesmaids",
+      [
+        "Ana Bautista",
+        "Kim Flores",
+        "Sam Ortega"
+      ]
+    ],
+    [
+      "Groomsmen",
+      [
+        "Leo Garcia",
+        "Migs Yap",
+        "Toby Lee"
+      ]
+    ],
+    [
+      "Flower girls",
+      [
+        "Lila and Wren"
+      ]
+    ]
+  ],
+  "dress": {
+    "x": "Garden formal in soft colors. Long sleeves, a shawl or a coat: it will be about 14 degrees by evening.",
+    "colors": [
+      [
+        "Lilac",
+        "#C5B7E6"
+      ],
+      [
+        "Hydrangea",
+        "#A9BCE8"
+      ],
+      [
+        "Eucalyptus",
+        "#A9BDB2"
+      ],
+      [
+        "Cream",
+        "#F6F0E2"
+      ]
+    ]
+  },
+  "registry": {
+    "x": "We have the tin, the letters and most of a kitchen. These would make us happy.",
+    "items": [
+      "Seeds or a cutting for the garden",
+      "A book you have written in",
+      "Our first winter’s firewood"
+    ]
+  },
+  "rsvp": {
+    "by": "November 1, 2027",
+    "max": 3
+  }
+}

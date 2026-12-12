@@ -1,0 +1,159 @@
+{
+  "slug": "rafael-and-ines",
+  "a": "Rafael",
+  "b": "Ines",
+  "last": "Cordova and Solano",
+  "pkg": "signature",
+  "style": "editorial",
+  "hero": "cover",
+  "date": "2027-10-16T16:30",
+  "place": "Talisay, Negros Occidental",
+  "theme": {
+    "paper": "#F7F0EC",
+    "paper2": "#EBDDD6",
+    "ink": "#2A0B12",
+    "ink2": "#67434A",
+    "accent": "#7A1730",
+    "accentInk": "#FBF3EF",
+    "rule": "#D3B9B2",
+    "field": "#4A0F1D",
+    "fieldInk": "#F7E6DC",
+    "display": "Bodoni Moda",
+    "body": "Jost",
+    "bodySize": "1.125rem"
+  },
+  "intro": "Dinner in the ruins, black tie, red wine. Stay for the fire.",
+  "story": [
+    {
+      "t": "An argument",
+      "x": "We met judging a cooking contest and disagreed about every single dish. The organizers asked us not to come back."
+    },
+    {
+      "t": "A rematch",
+      "x": "Rafael sent a handwritten invitation to dinner so Ines could be proven wrong in person. She was not."
+    },
+    {
+      "t": "A verdict",
+      "x": "It took six years and one very good batchoy. For the first time, the vote was unanimous."
+    }
+  ],
+  "ceremony": {
+    "time": "4:30 pm",
+    "venue": "The west colonnade",
+    "address": "Talisay City, Negros Occidental",
+    "q": "Talisay Negros Occidental"
+  },
+  "reception": {
+    "time": "6:30 pm",
+    "venue": "The great hall, open sky",
+    "address": "Talisay City, Negros Occidental",
+    "q": "Talisay Negros Occidental"
+  },
+  "gallery": [
+    "run",
+    "close",
+    "rings",
+    "table",
+    "hero"
+  ],
+  "details": "table",
+  "storyImg": "close",
+  "band": "run",
+  "welcome": "There is one table and everyone is sitting at it. Come as dressed up as you have ever wanted to be.",
+  "schedule": [
+    [
+      "4:00 pm",
+      "Carriages",
+      "South gate"
+    ],
+    [
+      "4:30 pm",
+      "Ceremony",
+      "West colonnade"
+    ],
+    [
+      "5:30 pm",
+      "Golden hour",
+      "Cocktails on the lawn"
+    ],
+    [
+      "6:30 pm",
+      "Dinner",
+      "One long table"
+    ],
+    [
+      "9:00 pm",
+      "The waltz",
+      "Great hall"
+    ],
+    [
+      "10:00 pm",
+      "Bonfire",
+      "Cane field edge"
+    ]
+  ],
+  "entourage": [
+    [
+      "Best man",
+      [
+        "Alonso Cordova"
+      ]
+    ],
+    [
+      "Maid of honor",
+      [
+        "Pilar Solano"
+      ]
+    ],
+    [
+      "Sponsors",
+      [
+        "Eduardo and Carmen Cordova",
+        "Tomas and Isabel Solano",
+        "Nena Guerrero"
+      ]
+    ],
+    [
+      "Attendants",
+      [
+        "Bianca Uy",
+        "Teo Ramirez",
+        "Sab Javier",
+        "Luis Mercado"
+      ]
+    ]
+  ],
+  "dress": {
+    "x": "Black tie. Velvet, silk, opera gloves, your grandmother’s earrings. Please leave white to the bride.",
+    "colors": [
+      [
+        "Wine",
+        "#5B1226"
+      ],
+      [
+        "Garnet",
+        "#8E1F38"
+      ],
+      [
+        "Ember",
+        "#B9603A"
+      ],
+      [
+        "Black",
+        "#1E1517"
+      ]
+    ]
+  },
+  "registry": {
+    "x": "We are building a kitchen big enough to argue in.",
+    "items": [
+      "The copper pan fund",
+      "A bottle to open in ten years",
+      "A recipe, written by hand"
+    ]
+  },
+  "rsvp": {
+    "by": "September 10, 2027",
+    "max": 2
+  }
+}

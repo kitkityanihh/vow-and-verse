@@ -1,0 +1,61 @@
+{
+  "slug": "kai-and-bea",
+  "a": "Kai",
+  "b": "Bea",
+  "last": "Lim and Ocampo",
+  "pkg": "essential",
+  "style": "minimal",
+  "hero": "grid",
+  "date": "2027-03-06T16:30",
+  "place": "Taguig, Metro Manila",
+  "theme": {
+    "paper": "#F3F4F5",
+    "paper2": "#E2E5E8",
+    "ink": "#16181B",
+    "ink2": "#4A4F56",
+    "accent": "#CF2A1A",
+    "accentInk": "#FFF9F7",
+    "rule": "#C3C8CD",
+    "field": "#CF2A1A",
+    "fieldInk": "#FFF9F7",
+    "display": "Familjen Grotesk",
+    "body": "Familjen Grotesk",
+    "bodySize": "1.0625rem"
+  },
+  "intro": "Forty chairs, one rooftop, no long speeches. Come hungry.",
+  "story": [
+    {
+      "t": "Same elevator",
+      "x": "We worked two floors apart for a year and only ever said “Going up?”"
+    },
+    {
+      "t": "Same table",
+      "x": "A power cut sent the whole building to one ramen shop. There was one table left and we shared it."
+    },
+    {
+      "t": "Same address",
+      "x": "Two bikes, one cat, one very small balcony. Next is the same last name."
+    }
+  ],
+  "ceremony": {
+    "time": "4:30 pm",
+    "venue": "The roof deck",
+    "address": "Bonifacio Global City, Taguig",
+    "q": "Bonifacio Global City Taguig"
+  },
+  "reception": {
+    "time": "6:00 pm",
+    "venue": "One floor down",
+    "address": "Same building, level 21",
+    "q": "Bonifacio Global City Taguig"
+  },
+  "gallery": [
+    "close",
+    "wide",
+    "hero",
+    "venue"
+  ],
+  "details": "venue",
+  "storyImg": "close",
+  "band": "wide"
+}

@@ -1,0 +1,210 @@
+{
+  "slug": "enzo-and-camille",
+  "a": "Enzo",
+  "b": "Camille",
+  "last": "Bautista and Lorenzo",
+  "pkg": "luxury",
+  "style": "floral",
+  "hero": "dusk",
+  "opening": "iris",
+  "date": "2027-07-03T18:00",
+  "place": "Los Baños, Laguna",
+  "theme": {
+    "paper": "#11170F",
+    "paper2": "#1E271A",
+    "ink": "#FBEBE2",
+    "ink2": "#D2BDB0",
+    "accent": "#F3957C",
+    "accentInk": "#1B110D",
+    "rule": "#3D4A35",
+    "field": "#3B1216",
+    "fieldInk": "#FBE3D8",
+    "display": "Gloock",
+    "body": "Figtree",
+    "bodySize": "1.0625rem"
+  },
+  "intro": "A garden party that starts when the garden closes.",
+  "story": [
+    {
+      "t": "Night shift",
+      "x": "Camille studies flowers that open after dark. Enzo was the guard who kept unlocking the glasshouse for her.",
+      "y": "2020"
+    },
+    {
+      "t": "First bloom",
+      "x": "A night-blooming cereus opens once a year for a few hours. He called her at 2 am. She came in slippers.",
+      "y": "2021"
+    },
+    {
+      "t": "Every year",
+      "x": "Same plant, same hour, two folding chairs. They have not missed one.",
+      "y": "2025"
+    },
+    {
+      "t": "This year",
+      "x": "The flower opened late. He had already asked by then.",
+      "y": "2026"
+    }
+  ],
+  "ceremony": {
+    "time": "6:00 pm",
+    "venue": "The glasshouse",
+    "address": "Los Baños, Laguna",
+    "q": "Los Banos Laguna"
+  },
+  "reception": {
+    "time": "7:30 pm",
+    "venue": "The fern room",
+    "address": "Los Baños, Laguna",
+    "q": "Los Banos Laguna"
+  },
+  "gallery": [
+    "dance",
+    "close",
+    "table",
+    "hero",
+    "flowers"
+  ],
+  "details": "table",
+  "storyImg": "close",
+  "band": "dance",
+  "welcome": "Walk in slowly. Let your eyes get used to it. Then find us, we will be the ones under the peonies.",
+  "schedule": [
+    [
+      "5:30 pm",
+      "Gates open",
+      "Follow the lanterns"
+    ],
+    [
+      "6:00 pm",
+      "Ceremony",
+      "The glasshouse"
+    ],
+    [
+      "6:45 pm",
+      "Garden walk",
+      "With a drink in hand"
+    ],
+    [
+      "7:30 pm",
+      "Dinner",
+      "The fern room"
+    ],
+    [
+      "9:30 pm",
+      "First dance",
+      "Petals on the floor"
+    ],
+    [
+      "11:00 pm",
+      "Night-bloom viewing",
+      "If she feels like it"
+    ]
+  ],
+  "entourage": [
+    [
+      "Best man",
+      [
+        "Rocco Bautista"
+      ]
+    ],
+    [
+      "Maid of honor",
+      [
+        "Simone Lorenzo"
+      ]
+    ],
+    [
+      "Sponsors",
+      [
+        "Henry and Olive Lorenzo",
+        "Nestor and Fe Bautista",
+        "Amihan Cruz"
+      ]
+    ],
+    [
+      "Bridesmaids",
+      [
+        "Pia Roxas",
+        "Dani Cruz",
+        "Jill Ang"
+      ]
+    ],
+    [
+      "Groomsmen",
+      [
+        "Marc Lim",
+        "JP Torres",
+        "Anton Sy"
+      ]
+    ]
+  ],
+  "dress": {
+    "x": "Evening garden formal. Dark florals, jewel tones, velvet. Block heels: the paths are gravel.",
+    "colors": [
+      [
+        "Peony",
+        "#F3957C"
+      ],
+      [
+        "Rosewood",
+        "#7C2530"
+      ],
+      [
+        "Fern",
+        "#3F5A37"
+      ],
+      [
+        "Midnight",
+        "#1D2430"
+      ]
+    ]
+  },
+  "registry": {
+    "x": "We are growing a night garden at home and would love your hand in it.",
+    "items": [
+      "A plant that blooms after dark",
+      "A lantern for the path",
+      "Two better folding chairs"
+    ]
+  },
+  "rsvp": {
+    "by": "June 1, 2027",
+    "max": 3
+  },
+  "meals": [
+    "Braised short rib",
+    "Coconut sea bass",
+    "Charred squash and herbs"
+  ],
+  "guests": [
+    {
+      "code": "PEONY",
+      "name": "Pia and guest",
+      "seats": 2
+    },
+    {
+      "code": "FERN3",
+      "name": "the Cruz family",
+      "seats": 3
+    }
+  ],
+  "faq": [
+    [
+      "Is it outdoors?",
+      "It is a glasshouse, so you get the garden without the rain. It stays warm and a little humid."
+    ],
+    [
+      "Will there be mosquitoes?",
+      "Some. Repellent and citronella are at the gate."
+    ],
+    [
+      "Can I bring my children?",
+      "We love them. This one is a late night for grown-ups."
+    ],
+    [
+      "How do I get home?",
+      "Vans leave for Manila at 10:30 pm and 12:30 am. Choose one when you arrive."
+    ]
+  ]
+}

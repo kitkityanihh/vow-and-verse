@@ -1,0 +1,203 @@
+{
+  "slug": "sebastian-and-noelle",
+  "a": "Sebastian",
+  "b": "Noelle",
+  "last": "Castillo and Hidalgo",
+  "pkg": "luxury",
+  "style": "editorial",
+  "hero": "film",
+  "opening": "bars",
+  "date": "2028-01-08T15:00",
+  "place": "Basco, Batanes",
+  "theme": {
+    "paper": "#EAEDEA",
+    "paper2": "#D6DCD8",
+    "ink": "#19211F",
+    "ink2": "#4A5652",
+    "accent": "#2F4A43",
+    "accentInk": "#EFF3F0",
+    "rule": "#B3BDB8",
+    "field": "#151C1A",
+    "fieldInk": "#DFE6E2",
+    "display": "Antonio",
+    "body": "Spectral",
+    "bodySize": "1.125rem"
+  },
+  "intro": "At the last island before the sea, two people finally stop walking.",
+  "story": [
+    {
+      "t": "The location scout",
+      "x": "Noelle came to Batanes to find a hill for somebody else’s film. Sebastian drove the only car that would start.",
+      "y": "2018"
+    },
+    {
+      "t": "The wrong hill",
+      "x": "She rejected eleven. He suspected she was doing it on purpose by the sixth.",
+      "y": "2019"
+    },
+    {
+      "t": "The long cut",
+      "x": "The film lost its funding. She kept the ticket home and never used it.",
+      "y": "2020"
+    },
+    {
+      "t": "The right hill",
+      "x": "It was the first one. He took her back there with the car that still barely starts.",
+      "y": "2026"
+    }
+  ],
+  "ceremony": {
+    "time": "3:00 pm",
+    "venue": "The stone chapel",
+    "address": "Basco, Batanes",
+    "q": "Basco Batanes"
+  },
+  "reception": {
+    "time": "5:30 pm",
+    "venue": "The limestone house",
+    "address": "Ivana, Batanes",
+    "q": "Ivana Batanes"
+  },
+  "gallery": [
+    "road",
+    "house",
+    "close",
+    "venue",
+    "table",
+    "hero"
+  ],
+  "details": "venue",
+  "storyImg": "house",
+  "band": "road",
+  "welcome": "We know how far this is. That you are even reading the flight times means more than we can write here.",
+  "schedule": [
+    [
+      "2:15 pm",
+      "Jeeps leave",
+      "Basco plaza"
+    ],
+    [
+      "3:00 pm",
+      "Ceremony",
+      "Stone chapel"
+    ],
+    [
+      "4:00 pm",
+      "Cliff walk",
+      "Wind permitting"
+    ],
+    [
+      "5:30 pm",
+      "Dinner",
+      "Limestone house, Ivana"
+    ],
+    [
+      "8:00 pm",
+      "Screening",
+      "Eleven wrong hills, 12 minutes"
+    ],
+    [
+      "9:00 pm",
+      "Fire and stories",
+      "Courtyard"
+    ]
+  ],
+  "entourage": [
+    [
+      "Best man",
+      [
+        "Dante Castillo"
+      ]
+    ],
+    [
+      "Maid of honor",
+      [
+        "Margaux Hidalgo"
+      ]
+    ],
+    [
+      "Sponsors",
+      [
+        "Ruben and Lety Castillo",
+        "Paul and Nina Hidalgo"
+      ]
+    ],
+    [
+      "Crew",
+      [
+        "Ivo Reyes",
+        "Tess Manalo",
+        "Cha Evangelista",
+        "Boyet Cabral"
+      ]
+    ]
+  ],
+  "dress": {
+    "x": "Dress for weather. Wool, long coats, boots that can climb. Greys, greens and black look best against the hills.",
+    "colors": [
+      [
+        "Slate",
+        "#4B5855"
+      ],
+      [
+        "Moss",
+        "#5F6F53"
+      ],
+      [
+        "Limestone",
+        "#C8CBC3"
+      ],
+      [
+        "Black",
+        "#191C1B"
+      ]
+    ]
+  },
+  "registry": {
+    "x": "A roof is being re-thatched this spring, and every bundle of cogon helps.",
+    "items": [
+      "One bundle of cogon",
+      "Film for the old camera",
+      "A new starter for the car"
+    ]
+  },
+  "rsvp": {
+    "by": "November 15, 2027",
+    "max": 2
+  },
+  "meals": [
+    "Beef and root vegetable stew",
+    "Catch of the day",
+    "Uved balls, meatless"
+  ],
+  "guests": [
+    {
+      "code": "HILL12",
+      "name": "Tess and guest",
+      "seats": 2
+    },
+    {
+      "code": "TAKE1",
+      "name": "Ivo",
+      "seats": 1
+    }
+  ],
+  "faq": [
+    [
+      "What if flights are cancelled?",
+      "It happens in January. Aim to arrive by the 6th. If you are stuck, we will set up a live link."
+    ],
+    [
+      "Is there phone signal?",
+      "In Basco, yes. On the hills, rarely. Save the map before you leave town."
+    ],
+    [
+      "Where do we sleep?",
+      "We have reserved homestays in Basco for every guest. Tell us in your reply how many nights."
+    ],
+    [
+      "How cold is it?",
+      "About 18 degrees, but the wind makes it feel colder. Bring the coat."
+    ]
+  ]
+}

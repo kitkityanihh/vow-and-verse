@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vow and Verse//Sample//EN
+BEGIN:VEVENT
+UID:sebastian-and-noelle@vow-and-verse-sample
+DTSTAMP:20280108T070000Z
+DTSTART:20280108T070000Z
+DTEND:20280108T150000Z
+SUMMARY:Sebastian and Noelle's wedding (sample)
+LOCATION:Basco\, Batanes
+END:VEVENT
+END:VCALENDAR

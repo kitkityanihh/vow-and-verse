@@ -1,0 +1,5 @@
+node_modules/
+_raw/
+.hallmark/
+docs/.hallmark/
+.claude/

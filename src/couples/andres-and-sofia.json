@@ -1,0 +1,174 @@
+{
+  "slug": "andres-and-sofia",
+  "a": "Andres",
+  "b": "Sofia",
+  "last": "Ferrer and Reyes",
+  "pkg": "signature",
+  "style": "classic",
+  "hero": "frame",
+  "date": "2027-05-15T09:00",
+  "place": "Vigan, Ilocos Sur",
+  "theme": {
+    "paper": "#F5F7FB",
+    "paper2": "#E3E9F3",
+    "ink": "#17264A",
+    "ink2": "#465475",
+    "accent": "#17264A",
+    "accentInk": "#F5F7FB",
+    "rule": "#B9A273",
+    "field": "#17264A",
+    "fieldInk": "#F1E7D0",
+    "display": "Libre Caslon Display",
+    "body": "Libre Caslon Text",
+    "bodySize": "1rem"
+  },
+  "intro": "With our parents, we invite you to Vigan for a morning wedding and a long lunch.",
+  "story": [
+    {
+      "t": "Two houses, one street",
+      "x": "Our grandmothers lived across from each other on Calle Crisologo and did not speak for thirty years. Nobody remembers why."
+    },
+    {
+      "t": "A town fiesta",
+      "x": "We met at the one party both families attended. Sofia asked Andres to dance before anyone could object."
+    },
+    {
+      "t": "A truce",
+      "x": "When he proposed, both grandmothers were hiding behind the same door. They have been inseparable since."
+    }
+  ],
+  "ceremony": {
+    "time": "9:00 in the morning",
+    "venue": "Vigan Cathedral",
+    "address": "Burgos Street, Vigan City, Ilocos Sur",
+    "q": "Vigan Cathedral Ilocos Sur"
+  },
+  "reception": {
+    "time": "11:30 in the morning",
+    "venue": "The Ferrer house",
+    "address": "Calle Crisologo, Vigan City",
+    "q": "Calle Crisologo Vigan"
+  },
+  "gallery": [
+    "kalesa",
+    "close",
+    "table",
+    "hero",
+    "rings"
+  ],
+  "details": "table",
+  "storyImg": "close",
+  "band": "kalesa",
+  "welcome": "Thank you for making the trip north. Come a day early if you can: the empanada stalls open at four, and we will be there.",
+  "schedule": [
+    [
+      "8:30 am",
+      "Guests arrive",
+      "Cathedral steps"
+    ],
+    [
+      "9:00 am",
+      "Wedding Mass",
+      "Vigan Cathedral"
+    ],
+    [
+      "10:30 am",
+      "Kalesa ride",
+      "Plaza Salcedo to the house"
+    ],
+    [
+      "11:30 am",
+      "Lunch",
+      "The Ferrer house"
+    ],
+    [
+      "2:00 pm",
+      "First dance",
+      "Upstairs sala"
+    ],
+    [
+      "4:00 pm",
+      "Merienda and goodbyes",
+      "Courtyard"
+    ]
+  ],
+  "entourage": [
+    [
+      "Principal sponsors",
+      [
+        "Ernesto and Luz Ferrer",
+        "Ramon and Cora Reyes",
+        "Amelia Santos",
+        "Jose Cruz"
+      ]
+    ],
+    [
+      "Best man",
+      [
+        "Mateo Ferrer"
+      ]
+    ],
+    [
+      "Maid of honor",
+      [
+        "Clara Reyes"
+      ]
+    ],
+    [
+      "Groomsmen",
+      [
+        "Iñigo Tan",
+        "Paolo Cruz",
+        "Ben Salazar"
+      ]
+    ],
+    [
+      "Bridesmaids",
+      [
+        "Mia Pascual",
+        "Trina Lopez",
+        "Joy Navarro"
+      ]
+    ],
+    [
+      "Candle, veil and cord",
+      [
+        "Noel and Ria Abad",
+        "Carlo and Dee Torres"
+      ]
+    ]
+  ],
+  "dress": {
+    "x": "Formal Filipiniana. Barong for the men, butterfly sleeves or a long dress for the women. The cathedral asks for covered shoulders.",
+    "colors": [
+      [
+        "Indigo",
+        "#2B3F6B"
+      ],
+      [
+        "Porcelain",
+        "#DCE5F1"
+      ],
+      [
+        "Piña",
+        "#EFE6CF"
+      ],
+      [
+        "Old gold",
+        "#B9A273"
+      ]
+    ]
+  },
+  "registry": {
+    "x": "Having you with us is the gift. If you would like to give something more, we are restoring the upstairs sala of the old house.",
+    "items": [
+      "The capiz window fund",
+      "A jar for our first year",
+      "A plant for the courtyard"
+    ]
+  },
+  "rsvp": {
+    "by": "April 15, 2027",
+    "max": 4
+  }
+}

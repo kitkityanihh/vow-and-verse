@@ -1,0 +1,13 @@
+{
+  "name": "vow-and-verse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vow & Verse business page and twelve sample wedding websites",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
