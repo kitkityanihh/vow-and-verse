@@ -24,6 +24,7 @@
     "body": "Spectral",
     "bodySize": "1.125rem"
   },
+  "invitation": {"hosts":["The families Castillo and Hidalgo"],"ask":"invite you to the edge of the map for the wedding of","pic":"house"},
   "intro": "At the last island before the sea, two people finally stop walking.",
   "story": [
     {

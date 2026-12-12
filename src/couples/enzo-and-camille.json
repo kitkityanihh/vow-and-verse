@@ -24,6 +24,7 @@
     "body": "Figtree",
     "bodySize": "1.0625rem"
   },
+  "invitation": {"hosts":["Together with our families"],"ask":"we ask you to join us as the garden closes and we marry"},
   "intro": "A garden party that starts when the garden closes.",
   "story": [
     {

@@ -24,6 +24,7 @@
     "body": "Hanken Grotesk",
     "bodySize": "1.0625rem"
   },
+  "invitation": {"hosts":["You are invited"],"ask":"to an early morning wedding by the water","pic":"water"},
   "intro": "A small wedding, early, before the boats wake up.",
   "story": [
     {

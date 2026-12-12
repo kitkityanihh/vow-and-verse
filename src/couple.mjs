@@ -7,6 +7,9 @@ import { config, renderGuests } from './guests.mjs';
 // Where the doors sit in each photograph: left, top, right, bottom and the seam, in percent
 const DOORS = JSON.parse(fs.readFileSync(new URL('./doors.json', import.meta.url), 'utf8'));
 
+const ORDINAL = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'twenty-first', 'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth', 'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth', 'thirtieth', 'thirty-first'];
+const YEAR = { 2026: 'two thousand twenty-six', 2027: 'two thousand twenty-seven', 2028: 'two thousand twenty-eight', 2029: 'two thousand twenty-nine', 2030: 'two thousand thirty' };
+
 export const PACKAGES = {
   essential: { name: 'Essential', price: '1,499' },
   signature: { name: 'Signature', price: '2,999' },
@@ -107,7 +110,7 @@ export function renderCouple(c, photos, siteUrl, next) {
   const door = lux ? `<div class="door" role="dialog" aria-modal="true" aria-label="Invitation" data-wide="${photo}.webp" data-tall="${photo}-tall.webp" style="--wide:url(${photo}.webp);--tall:url(${photo}-tall.webp);${spots(DOORS[c.opening].wide, 'w')};${spots(DOORS[c.opening].tall, 't')};--n:${2 * Math.max(c.a.length, c.b.length) + 2};--petal:${c.petal || 'var(--color-accent)'}"><div class="door__scene"><div class="door__light"></div><div class="door__leaf door__leaf--l">${shut()}</div><div class="door__leaf door__leaf--r">${shut(true)}</div><div class="door__wall"></div></div><div class="petals"></div><div class="door__ui"><p class="door__for">You are invited</p><div class="slide"><span>Slide to open</span><button type="button" aria-label="Open the doors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div></div></div>` : '';
   const mono = `<span class="mono" aria-hidden="true"><span>${c.a[0]}</span><i></i><span>${c.b[0]}</span></span>`;
 
-  const links = [['story', 'Our story'], ['details', 'Details'], sig && ['schedule', 'Schedule'], ['gallery', 'Gallery'], lux && ['faq', 'Questions']].filter(Boolean);
+  const links = [['invitation', 'Invitation'], ['story', 'Our story'], ['details', 'Details'], sig && ['schedule', 'Schedule'], ['gallery', 'Gallery'], lux && ['faq', 'Questions']].filter(Boolean);
 
   const countdown = `<dl class="count" data-count="${d.iso}" aria-label="Time until the wedding">
         <div><dt>days</dt><dd data-u="d">00</dd></div><div><dt>hours</dt><dd data-u="h">00</dd></div><div><dt>minutes</dt><dd data-u="m">00</dd></div><div><dt>seconds</dt><dd data-u="s">00</dd></div>
@@ -124,6 +127,25 @@ export function renderCouple(c, photos, siteUrl, next) {
       ${countdown}
     </div>
   </section>`;
+
+  // The formal invitation. Classic couples spell the date out in words.
+  const [lastA, lastB] = c.last.split(' and ');
+  const inWords = `${d.weekday}, the ${ORDINAL[d.day]} of ${d.month}, <span class="nb">${YEAR[c.date.slice(0, 4)]}</span>`;
+  const flora = c.flora ? ['a', 'b'].map((k) => `<img class="inv__fl inv__fl--${k}" src="../assets/flora/${c.flora}.webp" alt="" aria-hidden="true" loading="lazy">`).join('') : '';
+  const invitation = `<section class="sec inv" id="invitation" aria-label="The invitation">${c.style === 'floral' && !c.flora ? `<div class="inv__bg" aria-hidden="true">${img('flowers', { sizes: '100vw' })}</div>` : ''}<div class="wrap inv__in">
+    ${c.invitation.pic ? `<figure class="inv__pic">${img(c.invitation.pic)}</figure>` : ''}${flora}
+    <div class="inv__card">
+      ${c.style === 'classic' ? mono : ''}
+      <p class="inv__to" data-to></p>
+      <p class="inv__hosts">${c.invitation.hosts.map((h) => `<span>${h}</span>`).join('<span>and</span>')}</p>
+      <p class="inv__ask">${c.invitation.ask}</p>
+      <h2 class="names inv__names"><span>${c.a} ${lastA}</span> <span class="amp">&amp;</span> <span>${c.b} ${lastB}</span></h2>
+      <p class="inv__when"><span>${c.style === 'classic' ? inWords : `${d.weekday}, <span class="nb">${d.long}</span>`}</span> <span>${c.ceremony.time}</span></p>
+      <p class="inv__where"><strong>${c.ceremony.venue}</strong>${c.ceremony.address}</p>
+      <p class="inv__after">Reception to follow: ${c.reception.venue}, ${c.reception.time.replace(/^\D/, (x) => x.toLowerCase())}.</p>
+      ${sig ? `<div class="inv__act"><a class="btn" href="#rsvp" data-say="yes">Joyfully accept</a><a class="btn btn--o" href="#rsvp" data-say="no">Regretfully decline</a><p>Please reply by ${c.rsvp.by}.</p></div>
+      <div class="inv__did"><p data-did></p><a class="lnk" href="#rsvp">See or change my reply</a></div>` : '<div class="inv__act"><a class="btn" href="#details">See the venues and directions</a></div>'}
+    </div></div></section>`;
 
   const welcome = sig ? `<section class="sec welcome"><div class="wrap"><p class="welcome__big">${c.welcome}</p><p class="welcome__sign names-small">${names}</p></div></section>`
     : `<section class="sec welcome"><div class="wrap"><p class="welcome__big">${c.intro}</p></div></section>`;
@@ -178,12 +200,12 @@ export function renderCouple(c, photos, siteUrl, next) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${names} | ${d.long}</title>
-<meta name="description" content="${esc(c.intro)} ${d.long}, ${c.place}. A sample wedding website by Vow &amp; Verse.">
+<title>You are invited: ${names}, ${d.long}</title>
+<meta name="description" content="${esc(c.intro)} ${d.long}, ${c.place}. A sample invitation website by Vow &amp; Verse.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="${c.theme.paper}">
-<meta property="og:title" content="${names}, ${d.long}">
-<meta property="og:description" content="${esc(c.intro)}">
+<meta property="og:title" content="You are invited to the wedding of ${names}">
+<meta property="og:description" content="${d.weekday}, ${d.long}, ${c.place}. ${sig ? `Please reply by ${c.rsvp.by}.` : 'Open for the venues and directions.'}">
 <meta property="og:image" content="${siteUrl}/assets/photos/${c.slug}/${c.band}.webp">
 <meta property="og:type" content="website">
 ${themeHead(c, '..')}
@@ -191,17 +213,17 @@ ${themeHead(c, '..')}
 </head>
 <body class="s-${c.style} p-${c.pkg} c-${c.slug}">
 <a class="skip" href="#main">Skip to content</a>
-<aside class="vv" aria-label="About this sample"><p>Sample website. ${PACKAGES[c.pkg].name} package, ${STYLES[c.style]} design.</p><a href="../#samples">Back to Vow &amp; Verse</a></aside>
+<aside class="vv" aria-label="About this sample"><p>Sample invitation website. ${PACKAGES[c.pkg].name} package, ${STYLES[c.style]} design.</p><a href="../#samples">Back to Vow &amp; Verse</a></aside>
 <header class="nav"><a class="nav__n" href="#top" aria-label="${plain}, back to top">${c.a[0]}<span>&amp;</span>${c.b[0]}</a>
   <nav aria-label="Main">${links.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}</nav>
   ${sig ? '<a class="btn btn--s" href="#rsvp">RSVP</a>' : '<a class="btn btn--s" href="#details">Get directions</a>'}
   <details class="menu"><summary>Menu</summary><nav aria-label="Phone menu">${links.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}${sig ? '<a href="#rsvp">RSVP</a>' : ''}</nav></details></header>
 ${lux ? `<template id="opening">${door}</template>` : ''}
 <main id="main">
-${[hero, welcome, story, band, details, save, schedule, entourage, dress, gal, faq, rsvp].filter(Boolean).join('\n')}
+${[hero, invitation, welcome, story, band, details, save, schedule, entourage, dress, gal, faq, rsvp].filter(Boolean).join('\n')}
 </main>
 <footer class="foot"><p class="names">${c.a} <span class="amp">&amp;</span> ${c.b}</p><p>${d.long}, ${c.place}</p>
-  <p class="foot__s"><button class="btn" type="button" data-share>Share this website</button><span role="status" data-shared></span></p>
+  <p class="foot__s"><button class="btn" type="button" data-share>Share this invitation</button><span role="status" data-shared></span></p>
   <p class="foot__v">${plain} are a fictional couple and their photographs were made with AI. <a href="../#samples">See all 12 samples</a> or <a href="../${next.slug}/">open the next one, ${next.a} and ${next.b}</a>.</p></footer>
 <dialog class="lb" aria-label="Photograph"><img alt=""><div class="lb__bar"><button type="button" class="btn" data-step="-1">Previous</button><span data-n aria-live="polite"></span><button type="button" class="btn" data-step="1">Next</button><button type="button" class="btn" data-x>Close</button></div></dialog>
 ${sig ? `<script type="application/json" id="wedding">${config(c)}</script><script src="../assets/store.js" defer></script>` : ''}

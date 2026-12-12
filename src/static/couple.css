@@ -525,3 +525,70 @@ input[aria-invalid] { border-style: dashed; }
   .nav .menu nav { position: absolute; inset: 100% 0 auto; display: grid; gap: 0; padding: 8px var(--gutter) 24px; background: var(--color-paper); color: var(--color-ink); }
   .nav .menu nav a { padding-block: 12px; font: 400 1.5rem/1.2 var(--font-display); border-top: 1px solid var(--color-rule); }
 }
+
+/* The invitation: names, hosts, date and place, with the reply one tap away */
+.inv { position: relative; overflow: hidden; background: var(--color-paper-2); }
+.inv__card { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.4vw, 32px); align-content: center; min-width: 0; }
+.inv__to:empty { display: none; }
+.inv__to { font: 400 var(--h3)/1.3 var(--font-display); color: var(--color-accent); }
+.inv__hosts, .inv__ask, .inv__after { max-width: 34em; text-wrap: balance; }
+.inv__hosts { font: 400 var(--h3)/1.45 var(--font-display); }
+.inv__hosts span { display: block; }
+.inv .inv__names { text-align: inherit; font-family: var(--font-names); font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 1.06; text-transform: none; }
+.inv__names > span { display: block; }
+.inv__names .amp { font-size: 0.6em; line-height: 1.3; }
+.inv__when { font: 400 var(--lead)/1.3 var(--font-display); max-width: 22em; text-wrap: balance; }
+.inv__where strong { display: block; font: 400 var(--h3)/1.35 var(--font-display); }
+.inv__after { color: var(--color-ink-2); }
+.inv__act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 8px; }
+.inv__act p { flex-basis: 100%; font-size: var(--text-sm); }
+.btn--o { background: transparent; color: inherit; border-color: currentColor; }
+.inv__did { display: none; }
+.inv.is-replied .inv__did { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+.inv.is-replied .inv__act { display: none; }
+.inv__did p { font: 400 var(--h3)/1.3 var(--font-display); }
+.inv__pic { margin: 0; min-width: 0; }
+.inv__pic img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Classic: an engraved card with a double rule */
+.s-classic .inv__card { justify-items: center; text-align: center; width: min(100%, 720px); margin-inline: auto; padding: clamp(48px, 8vw, 104px) clamp(24px, 6vw, 80px); background: var(--color-paper); border: 1px solid var(--color-rule); outline: 1px solid var(--color-rule); outline-offset: -10px; }
+.s-classic .inv__act, .s-floral .inv__act, .s-classic .inv__did, .s-floral .inv__did { justify-content: center; }
+.s-classic .inv .mono { color: var(--color-accent); border-color: var(--color-rule); }
+
+/* Minimal: photograph and plain type, hard left */
+.s-minimal .inv { background: var(--color-paper); }
+.s-minimal .inv__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: stretch; }
+.s-minimal .inv__pic { min-height: 620px; position: relative; } .s-minimal .inv__pic img { position: absolute; inset: 0; }
+.s-minimal .inv .inv__names { font-size: clamp(2.75rem, 6vw, 5.5rem); letter-spacing: -0.04em; line-height: 1; }
+.s-minimal .inv__names .amp { display: inline; font-size: 1em; } .s-minimal .inv__names .amp + span { display: inline; }
+
+/* Floral: a soft card with flowers growing over its corners */
+.s-floral .inv__in { position: relative; display: grid; justify-items: center; }
+.s-floral .inv__card { justify-items: center; text-align: center; width: min(100%, 700px); padding: clamp(72px, 10vw, 136px) clamp(24px, 6vw, 88px); background: var(--color-paper); border-radius: 350px 350px var(--radius) var(--radius); }
+.inv__fl { position: absolute; z-index: 2; pointer-events: none; width: min(40vw, 380px); }
+.inv__fl--a { left: calc(50% - min(50vw, 500px)); bottom: -56px; }
+.inv__fl--b { right: calc(50% - min(48vw, 480px)); top: -56px; transform: rotate(180deg); width: min(32vw, 290px); }
+.inv__bg { position: absolute; inset: 0; } .inv__bg img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Editorial: half photograph, half page */
+.s-editorial .inv { padding: 0; background: var(--color-field); color: var(--color-field-ink); }
+.s-editorial .inv__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; padding: 0; }
+.s-editorial .inv__pic { position: relative; min-height: min(100vh, 860px); } .s-editorial .inv__pic img { position: absolute; inset: 0; }
+.s-editorial .inv__card { padding: clamp(56px, 8vw, 120px) var(--gutter) clamp(56px, 8vw, 120px) clamp(24px, 6vw, 96px); }
+.s-editorial .inv__to, .s-editorial .inv__after { color: inherit; }
+.s-editorial .inv .btn { background: var(--color-field-ink); color: var(--color-field); border-color: var(--color-field-ink); } .s-editorial .inv .btn--o { background: transparent; color: inherit; }
+.c-sebastian-and-noelle .inv .inv__names { text-transform: uppercase; }
+@media (max-width: 56rem) {
+  .s-minimal .inv__in, .s-editorial .inv__in { grid-template-columns: minmax(0, 1fr); }
+  .s-minimal .inv__pic, .s-editorial .inv__pic { min-height: 0; aspect-ratio: 4 / 5; max-height: 80vh; width: 100%; }
+  .s-editorial .inv__card { padding-inline: var(--gutter); }
+  .s-floral .inv__card { padding-block: 128px; }
+  .inv__fl--a { left: -8vw; bottom: -72px; width: 48vw; } .inv__fl--b { right: -6vw; top: -60px; width: 40vw; }
+}
+@media (max-width: 34rem) { .inv__act .btn { flex: 1 1 100%; } }
+.inv__act[hidden] { display: none; }
+.inv__when > span { display: block; } .nb { white-space: nowrap; }
+.c-luis-and-althea .inv__hosts, .c-luis-and-althea .inv__when, .c-luis-and-althea .inv__where strong { font-family: var(--font-body); }
+.c-gabriel-and-hana .inv__in { position: static; }
+.c-gabriel-and-hana .inv__fl--a { left: 0; bottom: 0; } .c-gabriel-and-hana .inv__fl--b { right: 0; top: 0; }
+@media (max-width: 22rem) { .s-classic .inv .inv__names, .s-floral .inv .inv__names { font-size: 2.125rem; } }

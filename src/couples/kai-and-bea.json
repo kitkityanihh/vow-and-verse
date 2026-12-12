@@ -22,6 +22,7 @@
     "body": "Familjen Grotesk",
     "bodySize": "1.0625rem"
   },
+  "invitation": {"hosts":["You are invited"],"ask":"to the wedding of","pic":"close"},
   "intro": "Forty chairs, one rooftop, no long speeches. Come hungry.",
   "story": [
     {

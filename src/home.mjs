@@ -9,10 +9,10 @@ const peso = (n) => `₱${n.toLocaleString('en-US')}`;
 const INCLUDES = {
   essential: {
     line: 'A beautiful, simple digital wedding invitation.',
-    list: ['Names, date and live countdown', 'Your love story', 'Ceremony and reception with maps', 'Up to 10 photos', 'One revision'],
+    list: ['Your formal invitation', 'Names, date and live countdown', 'Your love story', 'Ceremony and reception with maps', 'Up to 10 photos', 'One revision'],
   },
   signature: {
-    line: 'A complete and interactive wedding website.',
+    line: 'An invitation your guests can answer.',
     list: ['Everything in Essential', 'Online RSVP form', 'Entourage, schedule and dress code', 'Gift preferences', 'Up to 30 photos', 'Two revisions'],
   },
   luxury: {
@@ -23,6 +23,7 @@ const INCLUDES = {
 
 // true = included, false = not included, text = how much
 const COMPARE = [
+  ['Formal invitation in your design', true, true, true],
   ['Countdown, love story, venues and maps', true, true, true],
   ['Photos', 'Up to 10', 'Up to 30', 'Agreed storage'],
   ['Revisions', '1', '2', '3'],
@@ -38,12 +39,12 @@ const COMPARE = [
 ];
 
 const FEATURES = [
+  ['invitation', 'Your invitation', 'Your names, your families, the date and the place, with the reply one tap away.', 'rafael-and-ines', 'The invitation of a sample site, a portrait beside the wording in cream on deep red, with buttons to accept or decline'],
+  ['rsvp', 'Online RSVP', 'Guests accept or decline on the invitation. Signature and Luxury.', 'gabriel-and-hana', 'The RSVP form of a sample site, asking for a name, a reply, seats and a note'],
   ['story', 'Your love story', 'How you met, the years between, and the question.', 'theo-and-lia', 'The story section of a sample site, with a four-step timeline beside a lagoon photograph'],
   ['details', 'Wedding details', 'Date, times and both venues on one screen.', 'paolo-and-regina', 'The details section of a sample site, ceremony and reception either side of a garden table'],
-  ['rsvp', 'Online RSVP', 'Guests reply from their phones. Signature and Luxury.', 'gabriel-and-hana', 'The RSVP form of a sample site, asking for a name, a reply, seats and a note'],
   ['gallery', 'Photo gallery', 'Your photographs, large, in the order you choose.', 'rafael-and-ines', 'The gallery of a sample site, with a couple running through a sugarcane field'],
   ['directions', 'Venue and directions', 'One tap opens the venue in Google Maps.', 'marco-and-celine', 'The venue section of a sample site, with map links beside a candlelit table'],
-  ['countdown', 'Wedding countdown', 'Days, hours and minutes until the ceremony.', 'kai-and-bea', 'The first screen of a sample site, with names in white on red and a live countdown'],
 ];
 
 const STEPS = [
@@ -63,12 +64,12 @@ const REASONS = [
 
 const ADDONS = [
   ['Extra revision', 300], ['20 more photos', 300], ['Wedding video', 300], ['Save-the-date card', 500],
-  ['Digital invitation', 500], ['Guest list upload', 500], ['Custom domain setup', 500, 'plus the domain’s own yearly cost'],
+  ['Digital invitation', 500, 'a picture of your invitation to post or print'], ['Guest list upload', 500], ['Custom domain setup', 500, 'plus the domain’s own yearly cost'],
   ['Seating arrangement', 800], ['Rush delivery in 48 hours', 1000, 'once all content and payment are in'],
 ];
 
 const FAQ = [
-  ['What is a wedding website?', 'One link that holds your love story, your date, your venues, your photographs and, with Signature and Luxury, your RSVP form. You send it the way you would send an invitation.'],
+  ['What is an invitation website?', 'Your wedding invitation as a link. Guests open it on their phones, read the invitation, find the venues and, with Signature and Luxury, accept or decline right there. Your love story and photographs are in it too.'],
   ['How long does it take?', '3 to 7 business days after we have your complete answers, your photographs and your first payment. Rush delivery takes 48 hours and depends on availability.'],
   ['How do I pay?', 'Half to begin and half before your website is published. You can also pay in full at the start.'],
   ['How much can I customize?', 'You choose a design direction, then we set it in your colors with your own words and photographs. Luxury goes furthest, with your own monogram and animations.'],
@@ -83,8 +84,8 @@ const cell = (v) => (v === true ? '<span class="yes"></span><span class="visuall
 export function renderHome({ couples, SITE_URL }) {
   const by = (pkg) => couples.filter((c) => c.pkg === pkg);
   const nm = (c) => `${c.a} and ${c.b}`;
-  const title = 'Vow &amp; Verse | Elegant Personalized Wedding Websites';
-  const desc = 'Create a beautiful personalized wedding website with Vow &amp; Verse. Share your love story, wedding details, photos, and online RSVP in one elegant link.';
+  const title = 'Vow &amp; Verse | Wedding Invitation Websites with RSVP';
+  const desc = 'Send your wedding invitation as a beautiful website. Guests read it, find the venue and RSVP from one elegant link.';
   const pair = '<span class="cover__names" aria-hidden="true"><span data-name="a">Sofia</span> <span class="cover__amp">&amp;</span> <span data-name="b">Daniel</span></span>';
 
   const covers = [
@@ -133,7 +134,7 @@ export function renderHome({ couples, SITE_URL }) {
 <header class="nav"><div class="container nav__in">
   <a class="mark" href="#top" aria-label="Vow and Verse, home">Vow &amp; Verse</a>
   <nav class="links" aria-label="Main">${links}</nav>
-  <a class="btn btn--small" href="#order">Create<span class="long">&nbsp;your website</span></a>
+  <a class="btn btn--small" href="#order">Create<span class="long">&nbsp;your invitation</span></a>
   <details class="menu"><summary>Menu</summary><nav aria-label="Main">${links}</nav></details>
 </div></header>
 
@@ -141,8 +142,8 @@ export function renderHome({ couples, SITE_URL }) {
 <section class="hero" id="top"><div class="container">
   <h1>Your Love Story Deserves a Beautiful Beginning.</h1>
   <div class="hero__row">
-    <p class="lead">Elegant, personalized wedding websites that bring your love story, wedding details, and invitations together in one beautiful place.</p>
-    <div class="acts"><a class="btn" href="#order">Create Your Wedding Website</a><a class="btn btn--line" href="#samples">Explore Our Designs</a></div>
+    <p class="lead">Wedding invitations your guests open on their phones and answer with one tap, with your love story and every detail in the same link.</p>
+    <div class="acts"><a class="btn" href="#order">Create Your Invitation</a><a class="btn btn--line" href="#samples">Explore Our Designs</a></div>
   </div>
   <form class="try" id="try" aria-label="See your names in each design">
     <span class="try__say">See your names in all four designs</span>
@@ -155,7 +156,7 @@ export function renderHome({ couples, SITE_URL }) {
 
 <section class="parts" id="features"><div class="container">
   <div class="parts__head"><h2>More Than an Invitation. A Celebration of Your Love.</h2>
-  <p>Your story, your wedding details, your photographs and your RSVP, all behind one link you can send to everyone.</p></div>
+  <p>Your invitation and your RSVP come first. Your story, your photographs and the way there follow, all behind one link.</p></div>
   <div class="parts__in">
     <ul class="parts__list">${FEATURES.map(([k, t, d], i) => `<li><button type="button" data-part="${k}" aria-pressed="${!i}"><span class="parts__t">${t}</span><span class="parts__d">${d}</span></button></li>`).join('')}</ul>
     <div class="parts__view">${FEATURES.map(([k, , , s, alt], i) => `<a href="${s}/" data-view="${k}"${i ? ' hidden' : ''}><img src="assets/shots/part-${k}.webp" width="1120" height="700" loading="lazy" alt="${alt}"></a>`).join('')}</div>
@@ -163,14 +164,14 @@ export function renderHome({ couples, SITE_URL }) {
 </div></section>
 
 <div id="samples" class="samples">
-  <div class="container samples__head"><h2>Twelve sample websites, four for every package</h2>
-  <p>Open any of them, send an RSVP as a guest, then see it arrive in the couple’s guest list. The couples are invented and the photographs were made with AI, so no real wedding is on show.</p></div>
+  <div class="container samples__head"><h2>Twelve sample invitations, four for every package</h2>
+  <p>Open any of them and read the invitation. In Signature and Luxury, accept or decline as a guest, then see your reply in the couple’s guest list. The couples are invented and the photographs were made with AI, so no real wedding is on show.</p></div>
   ${['essential', 'signature', 'luxury'].map(band).join('\n  ')}
 </div>
 
 <section class="compare" id="packages"><div class="container">
   <h2>Compare the packages</h2>
-  <p class="compare__sub">Prices are in Philippine pesos. Signature is the one we recommend for most weddings, because it takes your RSVPs.</p>
+  <p class="compare__sub">Prices are in Philippine pesos. Signature is the one we recommend for most weddings, because guests can answer the invitation.</p>
   <table><thead><tr><th scope="col"><span class="visually-hidden">What you get</span></th>${['essential', 'signature', 'luxury'].map((p) => `<th scope="col"${p === 'signature' ? ' class="rec"' : ''}><span class="th__n">${PACKAGES[p].name}</span><span class="th__p">₱${PACKAGES[p].price}</span>${p === 'signature' ? '<span class="th__r">Recommended</span>' : ''}</th>`).join('')}</tr></thead>
   <tbody>${COMPARE.map(([t, a, b, c]) => `<tr><th scope="row">${t}</th><td>${cell(a)}</td><td class="rec">${cell(b)}</td><td>${cell(c)}</td></tr>`).join('')}</tbody></table>
 </div></section>
@@ -187,7 +188,7 @@ export function renderHome({ couples, SITE_URL }) {
 </div></section>
 
 <section class="order" id="order"><div class="container">
-  <h2>Create your wedding website</h2>
+  <h2>Create your invitation</h2>
   <form class="order__in" id="orderform" data-email="${ORDER_EMAIL}" novalidate>
     <div class="order__form">
       <fieldset class="pick"><legend>Package</legend>${Object.entries(PACKAGES).map(([k, p]) => `<label><input type="radio" name="pkg" value="${p.name}" data-price="${p.price.replace(',', '')}" data-key="${k}"${k === 'signature' ? ' checked' : ''}><span class="pick__n">${p.name}</span><span class="pick__p">₱${p.price}</span></label>`).join('')}</fieldset>
@@ -218,13 +219,13 @@ export function renderHome({ couples, SITE_URL }) {
 
 <section class="end"><img src="assets/photos/theo-and-lia/water.webp" loading="lazy" alt=""><div class="container">
   <h2>Let’s Make Your Forever a Little More Beautiful.</h2>
-  <a class="btn btn--light" href="#order">Create Your Wedding Website</a>
+  <a class="btn btn--light" href="#order">Create Your Invitation</a>
 </div></section>
 </main>
 
 <footer class="foot"><div class="container">
   <p class="foot__line">Your Love Story, Beautifully Told.</p>
-  <div class="foot__row"><nav aria-label="Footer">${links}<a href="#order">Create your website</a></nav>
+  <div class="foot__row"><nav aria-label="Footer">${links}<a href="#order">Create your invitation</a></nav>
   <p>© ${new Date().getFullYear()} Vow &amp; Verse. Sample couples are fictional and their photographs are AI-generated.</p></div>
 </div></footer>
 <script src="assets/home.js" defer></script>

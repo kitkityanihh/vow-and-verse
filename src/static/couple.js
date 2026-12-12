@@ -191,6 +191,8 @@ if (reply) {
       ? `${r.count} ${r.count === 1 ? 'seat is' : 'seats are'} saved${r.meals?.length ? `. Meals: ${[...new Set(r.meals)].map((m) => `${m} (${r.meals.filter((x) => x === m).length})`).join(', ')}` : ''}.`
       : 'Thank you for letting us know.';
     reply.hidden = true; done.hidden = false;
+    $('[data-did]').textContent = r.going ? `You accepted, with ${r.count} ${r.count === 1 ? 'seat' : 'seats'}.` : 'You sent your regrets.';
+    $('.inv').classList.add('is-replied');
     if (focus) done.focus();
   };
 
@@ -203,6 +205,8 @@ if (reply) {
     if (!g) { if (!quiet) help.textContent = `We could not find that code. Try ${VV.cfg.guests.map((x) => x.code).join(' or ')}.`; return false; }
     guest = g; input.value = g.code; out.textContent = '';
     help.textContent = `Welcome, ${g.name}. We have saved ${g.seats} ${g.seats === 1 ? 'seat' : 'seats'} for you.`;
+    $('[data-to]').textContent = `For ${g.name}`;
+    $('.inv').classList.remove('is-replied');
     reply.hidden = false; done.hidden = true;
     seats(g.seats, g.seats);
     const before = VV.replies().find((x) => x.code === g.code);
@@ -210,7 +214,11 @@ if (reply) {
     return true;
   };
 
+  // Accept or decline on the invitation carries the answer down to the form
+  $$('[data-say]').forEach((a) => a.addEventListener('click', () => { reply.going.value = a.dataset.say; sync(); setTimeout(() => (code && !guest ? $('#code') : name).focus({ preventScroll: true }), calm ? 0 : 700); }));
+
   if (VV.closed()) {
+    $('.inv__act').hidden = true;
     reply.hidden = true; if (code) code.hidden = true;
     $('.rsvp__a > p').textContent = `Replies closed on ${VV.cfg.rsvpBy}. Please message us directly.`;
   } else {

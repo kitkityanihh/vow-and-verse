@@ -29,6 +29,12 @@ writes the whole site to `docs/`, which GitHub Pages serves. Building needs Node
 3. Put the photographs in `docs/assets/photos/<slug>/` as `<name>.webp`, with an 800px copy named `<name>-sm.webp`, and add their sizes to `src/photos.json`.
 4. Run the build. It stops if a slug is badly formed or already taken.
 
+### The invitation
+
+Every sample opens with a formal invitation right after the first screen. Its wording is the `invitation` object in the couple's JSON: `hosts` (one line each), `ask` (the request) and, for the minimal and editorial designs, `pic` (the photograph beside it). Names, date, venues and the reply-by date come from the rest of the file.
+
+In Signature and Luxury the guest accepts or declines there, and the answer is already chosen when the form appears. A Luxury guest who arrives on a personal link sees the invitation addressed to them by name.
+
 ### The doors
 
 Luxury websites start at a closed door that the guest slides open. A couple picks one with `"opening"`: `ballroom`, `island`, `garden` or `stone`. Each door is two photographs in `docs/assets/doors/`, one wide and one tall. `src/doors.json` says where the doors sit in each photograph, in percent: left, top, right, bottom and the seam.

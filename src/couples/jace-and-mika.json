@@ -22,6 +22,7 @@
     "body": "Bricolage Grotesque",
     "bodySize": "1.0625rem"
   },
+  "invitation": {"hosts":["You are invited"],"ask":"to stand barefoot in the sand and watch us get married","pic":"close"},
   "intro": "Leave the shoes. Bring a towel.",
   "story": [
     {

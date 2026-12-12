@@ -22,6 +22,7 @@
     "body": "Jost",
     "bodySize": "1.125rem"
   },
+  "invitation": {"hosts":["The families Cordova and Solano"],"ask":"invite you to dinner, dancing and the wedding of","pic":"close"},
   "intro": "Dinner in the ruins, black tie, red wine. Stay for the fire.",
   "story": [
     {
