@@ -11,9 +11,12 @@ const touched = {};
 
 function showNames() {
   const names = ['a', 'b'].map((k) => typed[k].value.trim() || fallback[k]);
-  ['a', 'b'].forEach((k, i) => $$(`[data-name="${k}"]`).forEach((e) => (e.textContent = names[i])));
-  // The covers size their lettering from the longer name
-  $('#covers').style.setProperty('--len', Math.max(4, ...names.map((n) => n.length)));
+  ['a', 'b'].forEach((k, i) => {
+    $$(`[data-name="${k}"]`).forEach((e) => (e.textContent = names[i]));
+    $$(`[data-initial="${k}"]`).forEach((e) => (e.textContent = [...names[i]][0].toUpperCase()));
+  });
+  // The cards size their lettering from the longer name
+  document.documentElement.style.setProperty('--len', Math.max(5, ...names.map((n) => n.length)));
 }
 
 const slugOf = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -39,6 +42,34 @@ for (const k of ['a', 'b']) {
   order[k].addEventListener('input', () => { touched[k] = true; check(order[k], true); showSlug(); });
 }
 $('#try').addEventListener('submit', (e) => e.preventDefault());
+
+// The page header is clear over the hero and solid after it
+const nav = $('#nav');
+addEventListener('scroll', () => nav.classList.toggle('is-top', scrollY < 40), { passive: true });
+
+// The hero invitation opens by itself once, then on every press
+const opener = $('#opener');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+opener.addEventListener('click', () => opener.classList.toggle('is-open'));
+setTimeout(() => opener.classList.add('is-open'), still ? 0 : 1500);
+
+// The four cards take turns opening. On phones the card in the middle of the screen opens.
+const suites = $$('.suite');
+const row = $('#suites');
+let turn = -1, near = false;
+const phone = matchMedia('(max-width: 68rem)');
+const swipes = () => phone.matches;
+const middle = () => {
+  const c = row.scrollLeft + row.clientWidth / 2;
+  return suites.reduce((best, s, i) => (Math.abs(s.offsetLeft + s.offsetWidth / 2 - c) < Math.abs(suites[best].offsetLeft + suites[best].offsetWidth / 2 - c) ? i : best), 0);
+};
+const show = (n) => suites.forEach((s, i) => s.classList.toggle('is-open', i === n));
+const next = () => { if (!near) return; if (swipes()) return show(middle()); turn = (turn + 1) % suites.length; show(turn); };
+if (!still) {
+  new IntersectionObserver((seen) => { const was = near; near = seen.at(-1).isIntersecting; if (near && !was) setTimeout(next, 500); }, { threshold: 0.35 }).observe(row);
+  setInterval(next, 3800);
+  row.addEventListener('scroll', () => { if (swipes()) show(middle()); }, { passive: true });
+}
 
 // The feature list swaps the screen beside it
 $$('[data-part]').forEach((b) => b.addEventListener('click', () => {

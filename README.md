@@ -41,7 +41,7 @@ Luxury websites start at a closed door that the guest slides open. A couple pick
 
 ### Edit the business page
 
-Prices are in `src/couple.mjs`. The rest of the copy, the comparison table, the extras and the FAQ are at the top of `src/home.mjs`. Set `ORDER_EMAIL` there to turn the order button into an email.
+Prices are in `src/couple.mjs`. The hero and the four opening cards use the photographs in `docs/assets/suites`; `--l --t --cw --ch` in `home.css` say where the blank card sits in each picture, in %. The rest of the copy, the comparison table, the extras and the FAQ are at the top of `src/home.mjs`. Set `ORDER_EMAIL` there to turn the order button into an email.
 
 ## What works, and where the limit is
 

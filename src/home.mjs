@@ -88,13 +88,15 @@ export function renderHome({ couples, SITE_URL }) {
   const nm = (c) => `${c.a} and ${c.b}`;
   const title = 'Vow &amp; Verse | Wedding Invitation Websites with RSVP';
   const desc = 'Send your wedding invitation as a beautiful website. Guests read it, find the venue and RSVP from one elegant link.';
-  const pair = '<span class="cover__names" aria-hidden="true"><span data-name="a">Sofia</span> <span class="cover__amp">&amp;</span> <span data-name="b">Daniel</span></span>';
-
-  const covers = [
-    ['classic', 'paolo-and-regina', `${pair}<img src="assets/photos/paolo-and-regina/hero-sm.webp" width="597" height="800" alt="">`],
-    ['minimal', 'kai-and-bea', `${pair}<img src="assets/photos/kai-and-bea/close-sm.webp" width="645" height="800" alt="">`],
-    ['floral', 'gabriel-and-hana', `${pair}<img src="assets/flora/lilac.webp" alt="">`],
-    ['editorial', 'sebastian-and-noelle', `<img src="assets/photos/sebastian-and-noelle/hero.webp" alt="">${pair}`],
+  const pair = (amp = '&amp;') => `<span class="pair"><span data-name="a">Sofia</span> <span class="amp">${amp}</span> <span data-name="b">Daniel</span></span>`;
+  // A photographed card. The front is cut from the scene itself, so it swings open without a seam. Positions are in % of the picture.
+  const card = (front, inside) => `<span class="card"><span class="card__in">${inside}</span><span class="leaf"><span class="leaf__f">${front}</span><span class="leaf__b"><span data-initial="a">S</span><span class="amp">&amp;</span><span data-initial="b">D</span></span></span></span>`;
+  const pic = (slug, n) => `<img src="assets/photos/${slug}/${n}-sm.webp" alt="" loading="lazy">`;
+  const suites = [
+    ['classic', 'paolo-and-regina', `<span class="say">Together with their families</span>${pair()}<span class="say">request the honor of your presence</span>`, `${pic('paolo-and-regina', 'hero')}<span class="say">Three in the afternoon, under the old trees</span>`],
+    ['minimal', 'kai-and-bea', `${pair()}<span class="say">are getting married.<br>Come hungry.</span>`, `${pic('kai-and-bea', 'close')}<span class="say">One rooftop. Forty chairs.</span>`],
+    ['floral', 'gabriel-and-hana', `<span class="say">You are invited to the wedding of</span>${pair()}`, `${pic('gabriel-and-hana', 'hero')}<span class="say">In the garden, at two</span>`],
+    ['editorial', 'sebastian-and-noelle', `${pair()}<span class="say">At the last island before the sea</span>`, `${pic('sebastian-and-noelle', 'hero')}<span class="say">Will you come?</span>`],
   ];
 
   const band = (pkg) => `<section class="pack pack--${pkg}" aria-labelledby="p-${pkg}"><div class="container pack__in">
@@ -129,32 +131,39 @@ export function renderHome({ couples, SITE_URL }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Marcellus&family=Familjen+Grotesk:wght@600&family=Pinyon+Script&family=Antonio:wght@500&display=swap">
+<link rel="preload" as="image" href="assets/suites/wide.webp" media="(min-aspect-ratio: 1001/1000)"><link rel="preload" as="image" href="assets/suites/tall.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="container nav__in">
+<header class="nav" id="nav"><div class="container nav__in">
   <a class="mark" href="#top" aria-label="Vow and Verse, home">Vow &amp; Verse</a>
   <nav class="links" aria-label="Main">${links}</nav>
   <a class="btn btn--small" href="#order">Create<span class="long">&nbsp;your invitation</span></a>
   <details class="menu"><summary>Menu</summary><nav aria-label="Main">${links}</nav></details>
 </div></header>
+<script>document.getElementById('nav').classList.toggle('is-top', scrollY < 40)</script>
 
 <main id="main">
-<section class="hero" id="top"><div class="container">
-  <h1>Your Love Story Deserves a Beautiful Beginning.</h1>
-  <div class="hero__row">
+<section class="hero" id="top">
+  <div class="frame hero__frame"><div class="hero__pic"></div><div class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <button type="button" class="open" id="opener" aria-label="Open or close the sample invitation">${card(`<span class="say">You are invited to the wedding of</span>${pair()}<span class="say">Dinner and dancing to follow</span>`, `<img src="assets/photos/paolo-and-regina/hero.webp" alt="" fetchpriority="low"><span class="in__t">${pair()}<span class="say">We saved you a seat.</span></span>`)}</button></div>
+  <div class="container hero__text">
+    <h1>Your Love Story Deserves a Beautiful Beginning.</h1>
     <p class="lead">Wedding invitations your guests open on their phones and answer with one tap, with your love story and every detail in the same link.</p>
-    <div class="acts"><a class="btn" href="#order">Create Your Invitation</a><a class="btn btn--line" href="#samples">Explore Our Designs</a></div>
+    <div class="acts"><a class="btn btn--light" href="#order">Create Your Invitation</a><a class="btn btn--ghost" href="#samples">Explore Our Designs</a></div>
   </div>
-  <form class="try" id="try" aria-label="See your names in each design">
-    <span class="try__say">See your names in all four designs</span>
-    <label for="na" class="visually-hidden">First name</label><input id="na" maxlength="14" value="Sofia" autocomplete="off" spellcheck="false">
-    <span class="try__amp" aria-hidden="true">&amp;</span>
-    <label for="nb" class="visually-hidden">Second name</label><input id="nb" maxlength="14" value="Daniel" autocomplete="off" spellcheck="false">
-  </form>
-  <ul class="covers" id="covers">${covers.map(([st, slug, inner]) => `<li><a href="${slug}/" class="cover-link"><span class="cover cover--${st}">${inner}</span><span class="cover__cap">${STYLES[st]}</span></a></li>`).join('')}</ul>
-</div></section>
+</section>
+
+<section class="suites" id="designs">
+  <div class="container suites__head"><h2>See your names on the card</h2>
+    <form class="try" id="try" aria-label="See your names in each design">
+      <label for="na" class="visually-hidden">First name</label><input id="na" maxlength="14" value="Sofia" autocomplete="off" spellcheck="false">
+      <span class="amp" aria-hidden="true">&amp;</span>
+      <label for="nb" class="visually-hidden">Second name</label><input id="nb" maxlength="14" value="Daniel" autocomplete="off" spellcheck="false">
+    </form></div>
+  <ul class="suites__row" id="suites">${suites.map(([st, slug, front, inside]) => `<li class="suite suite--${st}"><a href="${slug}/" aria-label="${STYLES[st]}, open the ${slug.split('-and-').map((x) => x[0].toUpperCase() + x.slice(1)).join(' and ')} sample"><span class="suite__stage" aria-hidden="true"><span class="suite__clip"><span class="frame"><img src="assets/suites/${st}.webp" width="1120" height="1500" alt=""></span></span><span class="frame">${card(front, inside)}</span></span><span class="suite__cap"><span class="suite__n">${STYLES[st]}</span><span class="suite__go">See the full sample</span></span></a></li>`).join('')}</ul>
+</section>
 
 <section class="parts" id="features"><div class="container">
   <div class="parts__head"><h2>More Than an Invitation. A Celebration of Your Love.</h2>
